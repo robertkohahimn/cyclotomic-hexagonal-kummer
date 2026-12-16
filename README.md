@@ -1,5 +1,7 @@
 # Optimal Cyclotomic, Pentagonal, and Hexagonal Kummer Covers for the Spectral Height Inequality
 
+*Minh Khoa Pham*
+
 **Preprint (Paper III)**, certified 55-digit verification scripts, 100% deterministic finite sequence certificates (up to 200 digits, zero probabilistic primality tests), and Lean 4 / Mathlib formalization extending the spectral height inequality of OpenAI's December 14, 2026 preprint `[EMW26, Theorem 3.5]` across the complete atlas of cyclotomic Kummer covers.
 
 > **Assumption & Independence Status:** Every main theorem and corollary explicitly assumes OpenAI's unrefereed December 14, 2026 preprint *The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions* (`[EMW26, Theorem 3.5]`, and `[EMW26, Theorems 1.1 & 1.2(ii)]` for Erdős #137), together with classical published theorems. **Zero reliance on `[Beal26]`.**
