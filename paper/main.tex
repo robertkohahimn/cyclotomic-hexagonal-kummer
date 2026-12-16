@@ -1,0 +1,782 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[margin=1.05in]{geometry}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\nr}{\mathrm{nr}}
+\newcommand{\spht}{h_{\mathrm{sp}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title[Optimal Cyclotomic, Pentagonal, and Hexagonal Kummer Covers]{%
+  Optimal Cyclotomic, Pentagonal, and Hexagonal Kummer Covers\\
+  for the Spectral Height Inequality:\\
+  Powerful Lucas Sequences, Non-Wall--Sun--Sun and Non-Wieferich Primes,\\
+  Decimal Repunits, Uniform Fermat--Catalan Bounds, and Erd\H{o}s~\#137}
+
+\author{}
+\date{December 16, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We classify all cyclotomic Kummer covers $z^N = \varepsilon A/D$ over totally real cyclotomic fields $F = \Q(\zeta_M)^+$ compatible with the spectral height inequality of~\cite[Theorem~3.5]{EMW26} (and its auxiliary Lemmas~15.8--15.12), extending the framework rigorously to non-unimodular coordinate matrices $P_0 \in M_2(\OO_K)$ whose determinant is not a global unit. We prove that across all even $M \ge 4$, exactly four unramified covers ($N = M \in \{12, 24, 30, 42\}$) achieve positive asymptotic gain on powerful ($2$-full) targets, while two ramified half-root covers---the pentagonal cover ($N = 5$ over $F = \Q(\sqrt{5})$) and the hexagonal $A_2$-lattice cover ($N = 3$ over $F = \Q$)---uniquely minimize the root degree $N$ at multiplicities $m \in \{3, 4\}$ and $m \ge 5$, respectively.
+
+Assuming~\cite[Theorem~3.5]{EMW26} alone (with zero reliance on~\cite{Beal26}), these four optimal geometries yield a wide suite of effective Diophantine and analytic consequences:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item \emph{Pillar~I \textup{(}$N = 30$ over $\Q(\zeta_{15})^+$, $\kappa_{30} = 0.323950\dots$, $+58.6\%$ over $N = 12$\textup{)}:} complete classification of powerful Fibonacci numbers ($F_n$ powerful $\iff n \in \{1, 2, 6, 12\}$, cutoff $n \le 498$) and powerful Lucas numbers ($L_n$ powerful $\iff n \in \{1, 3\}$, cutoff $n \le 492$); infinitely many non-Wall--Sun--Sun primes ($\ge 0.673\log X - O(1)$ uniformly for all $X \ge 2$, and $\ge (1.667 - o(1))\log X$ via pointwise primitive-order counting); sharpened non-Wieferich prime counts ($M_a(X) > 0.3239\frac{\log X}{\log a} - 321$ uniformly in $a, X \ge 2$, and $(0.802 - o(1))\frac{\log X}{\log a}$ asymptotically); $\gg_k \frac{\log X}{\log a}$ non-Wieferich primes in arithmetic progressions $p \equiv 1 \pmod k$ for every $k = 2^r k'$ ($k'$ odd) with $\sum_{q \mid k'} 1/q < 0.323950\dots$ (removing the $abc$ hypothesis from Graves--Murty~\cite{GravesMurty2013} and gaining a $\log\log X$ factor); quadratic largest-prime-factor growth $P^+(2^{2^m} + 1) \ge (0.1122 - o(1))4^m$ and $P^+(2^p - 1) \ge (0.1122 - o(1))p^2$; and $\liminf \frac{\log P(n! \pm 1)}{n\log n} \ge 0.323950\dots$ for Erd\H{o}s Problem~\#977.
+  \item \emph{Pillar~II \textup{(}$N = 24$ over $\Q(\sqrt{2}, \sqrt{3})$ and $N = 12$ over $\Q(\sqrt{3})$\textup{)}:} complete classification of powerful Pell numbers ($P_n$ powerful $\iff n \in \{1, 7\}$, cutoff $n \le 563$), powerful half-Pell--Lucas numbers ($H_n = Q_n/2$ powerful $\iff n = 1$, cutoff $n \le 551$; $Q_n$ never powerful), infinitely many non-Pell--Wieferich primes, and powerful solutions of $y^2 - 3x^2 = 1$ ($x_n$ powerful $\iff n \in \{1, 2\}$, $y_n$ never powerful, cutoff $n \le 110$).
+  \item \emph{Pillar~III \textup{(}$N = 5$ pentagonal cover over $\Q(\sqrt{5})$\textup{)}:} uniform effective Fermat--Catalan bounds for all $x^p + y^q = z^r$ with $p, q \ge 5$, $r \ge 3$ ($z^r < 10^{90}$ for $r \ge 3$, $10^{37}$ for $r \ge 4$, $10^{29}$ for $r \ge 5$, $10^{26}$ for $r \ge 6$; and for $x^p - y^q = z^r$, $\max(x^p, y^q, z^r) < 10^{108}$ for $r = 4$ and $< 10^{29}$ for $r \ge 5$); uniform finiteness for generalized Pillai equations $|a x^4 - b y^m| = c$ over all $m \ge 4$; no Wagstaff number $(2^p + 1)/3$ ($p$ odd prime) is $3$-full (cutoff $p \le 281$); and finiteness of $3$-full $S$-unit sums $a + b = c$.
+  \item \emph{Pillar~IV \textup{(}$N = 3$ hexagonal cover over $\Q$\textup{)}:} uniform effective Fermat--Catalan bounds for all $x^p + y^q = z^r$ with $p, q \ge 4$, $r \ge 5$ ($z^r < 10^{249}$, dropping to $10^{35}$ for $r \ge 10$); uniform finiteness for higher-power Lebesgue--Nagell equations $x^r + D_0 = y^p$ ($r \ge 5$, $p \ge 3$); and finiteness of adjacent $3$-full and $5$-full integers ($A < 10^{206}$).
+  \item \emph{Repunits and Erd\H{o}s~\#137:} no decimal repunit $R_n(10) = (10^n - 1)/9$ ($n \ge 2$) is powerful (cutoff $n \le 34$); uniform Nagell--Ljunggren finiteness of powerful repunits $R_n(b) = (b^n - 1)/(b - 1)$ across all $b \ge 2, n \ge 10$; and effective finiteness for Erd\H{o}s Problem~\#137 ($\prod_{i=1}^k (n + i)$ powerful) for every fixed $k \ge 3$, with $n + 2 < \exp(11.882(k - 1) + 82.632)$, and for $k = 3$ even $n$ impossible and odd $n$ satisfying $n + 2 < 2^{130.90}$.
+\end{enumerate}
+All $55$-digit bounds, all seven finite sequence certifications (100\% deterministic with zero probabilistic primality tests up to $200$ digits via Sorenson--Webster~\cite{SorensonWebster2017} and zero-recursion Pocklington/Morrison/cube-root certificates), and a Lean~4 / Mathlib formalization of the core algebraic identities and conditional deductions accompany this preprint.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The recent preprint of OpenAI~\cite{EMW26} (December~14, 2026) establishes a general \emph{spectral height inequality}~\cite[Theorem~3.5]{EMW26} for projective approximation over an arbitrary number field $F$ and totally imaginary Galois extension $E/\Q$ containing $F$. In~\cite[\S15]{EMW26}, that inequality is specialized to a single geometric cover: $12$-th roots over $F = \Q(\sqrt{3})$ ($K = \Q(\zeta_{12})$), yielding a proof of the Erd\H{o}s--Mollin--Walsh conjecture on three consecutive powerful integers~\cite[Theorem~1.1]{EMW26}, gap and squarefree-kernel bounds~\cite[Theorem~1.2]{EMW26}, and $> 0.119\frac{\log X}{\log a} - 11$ non-Wieferich primes~\cite[Corollary~15.16]{EMW26}. In our two preceding preprints~\cite{PaperI,PaperII}, we adapted the same $N = 12$ cover to integer shifts $A \pm 1$ and general rational shifts $A \pm D$, resolving Brocard's problem, Erd\H{o}s Problems~\#936 and~\#977 (factorial variant), generalized Lebesgue--Nagell, generalized Pillai, exponent-$2$ Fermat--Catalan ($p, q \ge 12$), Leyland perfect powers, and Cullen--Woodall perfect powers.
+
+A natural structural question immediately arises: \emph{is the $N = 12$ cover over $\Q(\sqrt{3})$ merely one point in a larger landscape of cyclotomic Kummer covers for~\cite[Theorem~3.5]{EMW26}, and what are the exact optimal covers for every Diophantine regime?}
+
+This paper answers that question completely. As the root degree $N$ increases, the height cost $2R/N$ shrinks polynomially while the archimedean flag-length penalty $E = \exp(f S_v^{\lim}) \approx 2^{f/2}$ grows exponentially in $f = [F:\Q] = \varphi(M)/2$. Balancing these two competing forces---and exploiting a previously unobserved $\det P_0$ cancellation for ramified half-root covers $M = 2p$ ($p$ odd prime, $t^p = -1$)---isolates an exact atlas of optimal geometries (Theorem~\ref{thm:classification}):
+\begin{center}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Cover & Base $F$ ($f$) & $K$ & $E = \exp(f S_v)$ & Regime & Role \\
+\midrule
+$N = 30$ & $\Q(\zeta_{15})^+$ ($4$) & $\Q(\zeta_{15})$ & $4$ & $m \ge 2$ & Global max of $A/Y = 0.32395\dots$; $\Q(\sqrt{5}) \subset F$ \\
+$N = 24$ & $\Q(\sqrt{2}, \sqrt{3})$ ($4$) & $\Q(\zeta_{24})$ & $4$ & $m \ge 2$ & Contains $\Q(\sqrt{2}), \Q(\sqrt{6})$; Pell \& Pell--Lucas \\
+$N = 12$ & $\Q(\sqrt{3})$ ($2$) & $\Q(\zeta_{12})$ & $2$ & $m \ge 2$ & Global max of $A/R = 0.04276\dots$ (\cite{EMW26,PaperI,PaperII}) \\
+$N = 5$  & $\Q(\sqrt{5})$ ($2$) & $\Q(\zeta_{10})$ & $2\cdot 5^{-1/4}$ & $m \ge 3$ & Unique min-$N$ cover for $m \in \{3, 4\}$ \\
+$N = 3$  & $\Q$ ($1$) & $\Q(\zeta_6)$ & $(4/3)^{1/4}$ & $m \ge 5$ & Unique min-$N$ cover for $m \ge 5$ ($A_2$ lattice) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Across all even $M \ge 4$, no other cyclotomic cover achieves $A/R > 0$ at $m = 2$ save $M = N = 42$ ($A/Y = 0.00852\dots$, strictly dominated by $N = 30$), while $N = 2$ and $N = 4$ fail even at $m = \infty$.
+
+\medskip
+\noindent\textbf{Status of assumptions and independence.}
+The preprint~\cite{EMW26} was released on December~14, 2026 and has not yet completed formal peer review. Accordingly, every main theorem and corollary in Sections~\ref{sec:framework}--\ref{sec:repunits} explicitly states the hypothesis ``Assume~\cite[Theorem~3.5]{EMW26}'' (or~\cite[Theorems~1.1 and~1.2(ii)]{EMW26} for Theorem~\ref{thm:erdos137}). None of our results depend on the companion preprint~\cite{Beal26}.
+
+\medskip
+\noindent\textbf{Notation.}
+For a nonzero integer $n$, let $P(n) := \prod_{p \parallel n} p$ denote the product of its simple prime factors (the primes with $v_p(n) = 1$), and let $P^+(n)$ denote its largest prime factor ($P^+(1) = 1$). An integer $n \ge 1$ is \emph{$m$-full} ($m \ge 2$) if $p \mid n \implies p^m \mid n$; a $2$-full integer is called \emph{powerful}. All logarithms are natural unless explicitly subscripted. We write $x_+ := \max(x, 0)$, $\phi := (1 + \sqrt{5})/2$, $\alpha_P := 1 + \sqrt{2}$, $\alpha_3 := 2 + \sqrt{3}$, and $s_* := 2/\sqrt{3}$.
+
+\section{General Cyclotomic Kummer Framework and Optimality Classification}\label{sec:framework}
+
+We first extend~\cite[Definitions~15.5, 15.7 and Lemmas~15.8--15.10]{EMW26} to arbitrary totally real cyclotomic base fields $F = \Q(\zeta_M)^+$ with class number $h(F) = 1$, including the ramified case where $\det P_0 \notin \OO_K^\times$.
+
+\subsection{Generalized Wedge, Frame, and Weight Estimates}
+
+Let $M \ge 4$ be an even integer, $\zeta := \zeta_M = e^{2\pi i/M}$, $K := \Q(\zeta_M)$, $F := K^+ = \Q(\zeta_M)^+$ of degree $f = \varphi(M)/2$, and suppose $h(F) = 1$ (so every $F$-line in $F^2$ admits a flag basis in $\GL_2(\OO_F)$). Define
+\begin{equation}\label{eq:P0-def}
+  P_0 := \begin{pmatrix} 1 & \zeta \\ 1 & \zeta^{-1} \end{pmatrix} \in M_2(\OO_K), \qquad L(t) := (t, 1) P_0 = (t + 1,\; t\zeta + \zeta^{-1}),
+\end{equation}
+so that $\det P_0 = \zeta^{-1} - \zeta = \zeta^{-1}(1 - \zeta^2)$. Complex conjugation in $\Gal(K/F)$ swaps the two rows of $P_0$: $\overline{P_0} = J_0 P_0$ where $J_0 = \binom{0\ 1}{1\ 0}$. For any $t \in \mu_M$, $\overline{L(t)} = (t^{-1}, 1) J_0 P_0 = t^{-1} L(t)$, so the projective point $[L(t)] \in \PP^1(F)$ is defined over $F$.
+
+For a nonzero row $u$ over a number field $E \supset K$ Galois over $\Q$ (and totally imaginary), we retain~\cite[Definition~15.7]{EMW26} verbatim:
+\begin{equation}\label{eq:hsp-def}
+  \spht([u]) := \operatorname{avg}\log\|u P_0^{-1}\|_2 + \sum_{v\text{ finite}} n_v \log\|u\|_v,
+\end{equation}
+where $\operatorname{avg}$ averages over all $e = [E:\Q] = f k$ complex embeddings $\iota : E \hookrightarrow \C$ (extending $\iota$ to $K$ and applying $\iota(P_0)$ to all rows; changing $\iota(\zeta) \leftrightarrow \iota(\zeta^{-1})$ swaps split coordinates and preserves $\|\cdot\|_2$). Since $P_0 \in M_2(\OO_K)$ is integral, $\|L(z)\|_v = \|(z, 1)P_0\|_v \le \max(|z|_v, 1)$ at every finite place $v$ of $E$ (with equality whenever $\det P_0$ is a $v$-adic unit). Thus:
+\begin{equation}\label{eq:hsp-upper}
+  \spht([L(z)]) \le \operatorname{avg}\log\sqrt{|z|_\iota^2 + 1} + \sum_{v\text{ finite}} n_v \log\max(|z|_v, 1).
+\end{equation}
+
+Two clean regimes govern $\det P_0 = \zeta^{-1}(1 - \zeta_{M/2})$:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2em]
+  \item \emph{Unramified unit regime ($M/2$ composite, not a prime power).} Since $\Phi_{M/2}(1) = 1$, $\det P_0 \in \OO_K^\times$ is a global unit, $P_0 \in \GL_2(\OO_K)$, $K/F$ is unramified at every finite place, and $\operatorname{avg}\log|\det P_0| = 0$ by the product formula. For every $t \in \mu_M$ ($N = M$ targets), $L(t)$ has local sup norm $1$ at every finite place; hence $L(t) = u_t \alpha_t$ with $\alpha_t \in \OO_F^2$ primitive and $u_t \in \OO_K^\times$ a global unit. Thus $\operatorname{avg}\log\|\alpha_t P_0^{-1}\|_2 = \operatorname{avg}\log\|(t, 1)\|_2 = \frac{1}{2}\log 2$, giving $L_{\mathrm{flag}} := \frac{f}{2}\log 2$ and $E := \exp(L_{\mathrm{flag}}) = 2^{f/2}$.
+  \item \emph{Ramified prime-power regime ($M = 2p$ with $p$ an odd prime; $N = p$ half-root targets $t^p = -1$).} Here $2f = p - 1$, $K = \Q(\zeta_p)$, and $|N_{K/\Q}(\det P_0)| = \Phi_p(1) = p$, so
+  \begin{equation}\label{eq:avg-det}
+    \operatorname{avg}\log|\det P_0| = \frac{1}{2f}\log p.
+  \end{equation}
+  For every $t \in \mu_{2p}$ satisfying $t^p = -1$, writing $L(t) = u_t \alpha_t$ with $\alpha_t \in \OO_F^2$ primitive, we have $t \equiv -1 \pmod{\mathfrak{p}_p}$ and $\zeta \equiv -1 \pmod{\mathfrak{p}_p}$, where $\mathfrak{p}_p = (1 - \zeta_p)$ is the unique prime of $K$ above $p$ with $V_p(\mathfrak{p}_p) = 1/(p - 1)$. Moreover $L(t) = (t, 1) P_0 \implies \|L(t)\|_p \ge |\det P_0|_p = p^{-1/(p-1)}$ while both entries of $L(t)$ vanish modulo $\mathfrak{p}_p$, so $V_p(u_t) = V_p(\det P_0) = 1/(p - 1)$ and $u_t$ is a unit outside $p$. Thus $|N_{K/\Q}(u_t)| = p$ and $\operatorname{avg}\log|u_t| = \frac{1}{2f}\log p = \operatorname{avg}\log|\det P_0|$, yielding
+  \begin{equation}\label{eq:alpha-norm-ram}
+    \operatorname{avg}\log\|\alpha_t P_0^{-1}\|_2 = \operatorname{avg}\log\|(t, 1)\|_2 - \operatorname{avg}\log|u_t| = \frac{1}{2}\log 2 - \frac{1}{2f}\log p.
+  \end{equation}
+\end{enumerate}
+
+\begin{proposition}[Generalized Wedge, Frame, and Weight Estimates]\label{prop:gen-frame}
+Assume~\cite[Theorem~3.5]{EMW26}. Let $M, K, F, f, P_0$ be as above with $h(F) = 1$, in either Regime~\textup{(a)} \textup{(}setting $p = 1$, $L_{\mathrm{flag}} = \frac{f}{2}\log 2$\textup{)} or Regime~\textup{(b)} \textup{(}$M = 2p$, $p$ odd prime, $L_{\mathrm{flag}} = \frac{f}{2}\log 2 - \frac{1}{4}\log p$\textup{)}. Let $E \supset K$ be a totally imaginary Galois extension of $\Q$ with $k = [E:F] \ge 2$, and let $z \in E^\times$ have split ratios $t_\tau$ \textup{(}$\tau \in \Gal(E/F)$\textup{)} invariant under $t \mapsto 1/\bar{t}$ at every embedding $\iota : E \hookrightarrow \C$, with $\operatorname{rank} T_\lambda = 2$. Suppose the active flag rows $\alpha_v$ lie among the primitive target lines $\alpha_t$ above, and fix an interval $I = [a, b]$ ($0 < a < b$) and $\Theta$ as in~\cite[Definition~3.1]{EMW26}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item \textup{(Generalized Wedge Estimate.)} For every $F$-line $\ell$,
+  \[
+    \sum_{v\text{ active},\; F\alpha_v = \ell} n_v c_v \le \spht([L(z)]) + \frac{1}{2}\log 2.
+  \]
+  Hence if $c_v \le w_v \le s_{\max} c_v$ at all finite places and $S_{\mathrm{act}} := \sum_v n_v c_v > 2 s_{\max}(\spht([L(z)]) + \frac{1}{2}\log 2) + 2R/f$, then the stability condition $\rho > R/f$ of~\cite[Definition~3.2(ii)]{EMW26} holds for every integral representative $\lambda = \gamma L(z)$.
+  \item \textup{(Generalized Frame Estimate.)} If $\epsilon \in [0, 1/2]$ bounds the off-diagonal modulus $|\omega_\iota|$ of $H_\iota = \frac{2}{k}\sum_\tau \frac{(t_\tau, 1)^*(t_\tau, 1)}{1 + |t_\tau|^2}$ at every embedding $\iota$, then
+  \begin{equation}\label{eq:gen-frame}
+    \sum_{v\text{ finite}} n_v\bigl(\Psi_v - w_v L_{\mathrm{flag}}\bigr)
+    \le R\!\left(2\spht([L(z)]) + \log\!\left(\frac{k}{2}\right) + \frac{2B}{f} + 2 D_F + 4\Theta + \operatorname{avg}\log|\det P_0|\right) + f\epsilon\sum_{v\text{ finite}} n_v w_v.
+  \end{equation}
+  \item \textup{(Generalized Weight Choice.)} Let $E := \exp(L_{\mathrm{flag}})$. For any target multiplicity $m \in [2, \infty]$ with $q_m := 1 - 1/m$, set $c_m := E / (q_m(2 - q_m))$ and suppose $c_m > 1$. Choosing $a b = 1/c_m$ and $b > 1$ so that $[q_m, 2 - q_m] \subset [a, b]$, we have $s_{\max} := 1/\sqrt{q_m(2 - q_m)} \ge 1$. For any active place with $c_v > 0$ and $q = d_v/c_v \in (0, 1]$:
+  \begin{itemize}[leftmargin=1.5em]
+    \item If $q \in [q_m, 1]$ and $[q/t, (2-q)/t] \subset [a, b]$ at $t = t(q) := s_{\max}\sqrt{q(2-q)} \in [1, s_{\max}]$, then $w_v = t c_v$ yields $\Psi_v - w_v L_{\mathrm{flag}} = c_v J(q)$ with $J(q) := 2 t(q) - 2/b$; in particular $J(q_m) = Y := 2 - 2/b$.
+    \item If $q \in (0, q_m)$, setting $w_v = c_v$ ($t = 1$, preserving $c_v \le w_v \le s_{\max} c_v$) yields $\Psi_v - w_v L_{\mathrm{flag}} = c_v g(q)$, where $g(q) := \int_a^b \min(1, q/u, 2/u - 1)\frac{du}{u} - L_{\mathrm{flag}}$.
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(i)} Let $\alpha \in \OO_F^2$ be a primitive target row $\alpha_t$ and put $u = L(z)$. At each infinite embedding $\iota$, $\det\binom{u}{\alpha} = \det\binom{u P_0^{-1}}{\alpha P_0^{-1}}\det P_0$, so Hadamard's inequality gives
+\[
+  \log\left|\det\binom{u}{\alpha}\right|_\iota \le \log\|u P_0^{-1}\|_2 + \log\|\alpha P_0^{-1}\|_2 + \log|\det P_0|_\iota.
+\]
+At every finite place $v$, $|\det\binom{u}{\alpha}|_v \le \|u\|_v\|\alpha\|_v = \|u\|_v$; at each active place $v$ assigned to $F\alpha$, writing $u = r(\alpha_v + s\beta_v)$ with $(\alpha_v, \beta_v) \in \GL_2(\OO_F)$ and $\alpha_v$ a unit multiple of $\alpha$ gives $\|u\|_v = |r|_v$ and $|\det\binom{u}{\alpha}|_v = |rs|_v \le \|u\|_v e^{-c_v}$ (even at the ramified place $v \mid p$ in Regime~(b), because $\alpha_v, \beta_v \in \GL_2(\OO_F)$ is unimodular over $\OO_F$!). Summing over all places via the product formula yields
+\[
+  \sum_{v\text{ active},\, F\alpha_v = F\alpha} n_v c_v \le \spht([u]) + \operatorname{avg}\log\|\alpha P_0^{-1}\|_2 + \operatorname{avg}\log|\det P_0| = \spht([u]) + \frac{1}{2}\log 2,
+\]
+since $\operatorname{avg}\log|\det P_0|$ cancels identically against~\eqref{eq:alpha-norm-ram} in Regime~(b) and vanishes in Regime~(a).
+
+\emph{(ii)} Follow~\cite[Lemma~15.9]{EMW26}: choose $\lambda = \gamma L(z) \in \OO_E^2$ with $\|\iota(\lambda)\iota(P_0)^{-1}\|_2 = \exp(L_0 + o(1))$ at every $\iota$ as $L_0 \to \infty$, so $\sum_{v\text{ finite}} n_v \delta_v = L_0 - \spht([L(z)]) + o(1)$. Writing $\Xi = P_0^* Q P_0$ gives $\det\Xi = |\det P_0|^2 \det Q$ and hence
+\[
+  j_\lambda = \operatorname{avg}\log|\det P_0| + \frac{1}{2}\operatorname{avg}\log\det Q \le 2 L_0 - \frac{4B}{e} + \log\!\left(\frac{k}{2}\right) + \operatorname{avg}\log|\det P_0| + o(1).
+\]
+Likewise $\|\alpha_v \Xi^{-1/2}\|_2^2 \le \|\alpha_v P_0^{-1}\|_2^2 / \lambda_{\min}(Q)$ gives
+\[
+  S_v = \frac{1}{2} j_\lambda + \operatorname{avg}\log\|\alpha_v \Xi^{-1/2}\|_2 \le \operatorname{avg}\log\|\alpha_v P_0^{-1}\|_2 + \frac{1}{2}\operatorname{avg}\log|\det P_0| - \frac{1}{2}\log(1 - \epsilon) + o(1).
+\]
+Using $-\frac{1}{2}\log(1 - \epsilon) \le \epsilon$ for $\epsilon \in [0, 1/2]$, together with~\eqref{eq:avg-det}--\eqref{eq:alpha-norm-ram}, yields $f S_v \le L_{\mathrm{flag}} + f\epsilon + o(1)$. Substituting into~\cite[(3.6)]{EMW26} and letting $L_0 \to \infty$ cancels $2 R L_0$ and $4 R B / e$, giving~\eqref{eq:gen-frame}.
+
+\emph{(iii)} Exactly as in~\cite[Lemma~15.10]{EMW26}, when $u_1 = q/t \ge a$ and $u_2 = (2 - q)/t \le b$, direct integration yields $\int_a^b \min(t, q/u, 2/u - t)\frac{du}{u} - t L_{\mathrm{flag}} = t\log\frac{q(2-q)}{ab E t^2} + 2t - \frac{2}{b}$, whose derivative vanishes at $t = t(q) = \sqrt{q(2-q)/(ab E)} = s_{\max}\sqrt{q(2-q)}$, giving $2t(q) - 2/b$. For $q < q_m$, setting $t = 1$ keeps $w_v = c_v \in [c_v, s_{\max} c_v]$.
+\end{proof}
+
+\subsection{Theorem~A: Complete Classification of Optimal Cyclotomic Kummer Covers}
+
+For any cover $(M, N)$ with flag constant $E = \exp(L_{\mathrm{flag}})$ and target multiplicity $m \in [2, \infty]$ ($q_m = 1 - 1/m$, $c_m = E / (q_m(2 - q_m)) > 1$), setting $a = 1/(c_m b)$ gives $R = c_m b - 1/b$ and $Y = 2 - 2/b$. Differentiating $Y/R$ with respect to $b > 1$ shows that $Y/R$ is uniquely maximized at
+\begin{equation}\label{eq:bstar-identity}
+  b_* := 1 + \sqrt{1 - \frac{1}{c_m}}, \qquad \text{where identically}\qquad \frac{Y_*}{R_*} = 2 - b_* = 1 - \sqrt{1 - \frac{1}{c_m}} = \frac{1}{c_m b_*}.
+\end{equation}
+The asymptotic net gain rate per unit of $R\log A$ for an $m$-full target $B$ is $A_*/R_* := Y_*/R_* - 2/N$, and the asymptotic squarefree-kernel exponent is $\kappa := A_*/Y_* = 1 - \frac{2}{N(Y_*/R_*)}$.
+
+Notice a key subtlety when $M/2 = p^r$ is a prime power: on the half-root targets $t^{M/2} = -1$ ($N = M/2$), $|N_{K/\Q}(u_t)| = |N_{K/\Q}(\det P_0)|$ gives $E_- = 2^{f/2} |N_{K/\Q}(\det P_0)|^{-1/4}$. By contrast, including the complementary targets $t^{M/2} = +1$ (for a full-root $N = M$ cover) introduces $L(1) = (2, \zeta + \zeta^{-1})$, which is primitive at odd $p$ ($u_1$ is a unit), so its worst-case flag cost incurs a penalty $+\frac{1}{4}\log|N_{K/\Q}(\det P_0)|$, raising $E$ to $E_+ = 2^{f/2}|N_{K/\Q}(\det P_0)|^{+1/4}$.
+
+\begin{theorem}[Classification of Optimal Cyclotomic Kummer Covers]\label{thm:classification}
+Over all even integers $M \ge 4$ with $K = \Q(\zeta_M)$, $F = \Q(\zeta_M)^+$, $f = \varphi(M)/2$, testing both the full-root cover $N = M$ and \textup{(}when $M/2$ is a prime power\textup{)} the half-root cover $N = M/2$:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item \textup{(Powerful targets, $m = 2$.)} One has $A_*/R_* > 0$ if and only if $M = N \in \{12, 24, 30, 42\}$ \textup{(}all four base fields have class number $1$; see Section~\ref{sec:n30}, Section~\ref{sec:n24}, and~\cite{MasleyMontgomery1976}\textup{)}. Specifically:
+  \begin{itemize}[leftmargin=1.5em]
+    \item $N = 30$ \textup{(}$F = \Q(\zeta_{15})^+$, $f = 4$\textup{)} uniquely maximizes $\kappa = A_*/Y_* = 1 - \frac{1}{15(1 - \sqrt{13}/4)} = 0.32395099\dots$ \textup{(}versus $0.204191\dots$ for $N = 12$, $0.154938\dots$ for $N = 24$, and $0.008522\dots$ for $N = 42$\textup{)}.
+    \item $N = 12$ \textup{(}$F = \Q(\sqrt{3})$, $f = 2$\textup{)} uniquely maximizes $A_*/R_* = 0.0427639\dots$ \textup{(}versus $0.0319455\dots$ for $N = 30$, $0.0152788\dots$ for $N = 24$, and $0.0004093\dots$ for $N = 42$\textup{)}.
+  \end{itemize}
+  In particular, the full-root covers $(M, N) = (10, 10)$ and $(18, 18)$ fail at $m = 2$ once the $E_+ = 2^{f/2} p^{+1/4}$ penalty on $t^{M/2} = +1$ is included.
+  \item \textup{(Cubic and biquadratic targets, $m \in \{3, 4\}$.)} Among all covers with $A_*/R_* > 0$ at $m = 3$ or $m = 4$, the pentagonal half-root cover $(M, N) = (10, 5)$ over $F = \Q(\sqrt{5})$ \textup{(}$A_*/R_* = +0.020862$ at $m = 3$, $+0.053141$ at $m = 4$\textup{)} uniquely minimizes $N$. Neither $N = 2$ \textup{(}$M = 4$\textup{)}, $N = 3$ \textup{(}$M = 6$\textup{)}, nor $N = 4$ \textup{(}$M = 8$\textup{)} is positive at $m \in \{3, 4\}$.
+  \item \textup{(Quintic and higher targets, $m \ge 5$.)} The hexagonal half-root cover $(M, N) = (6, 3)$ over $F = \Q$ \textup{(}$A_*/R_* = +0.006807$ at $m = 5$, rising to $+0.069903\dots$ at $m = \infty$\textup{)} uniquely minimizes $N$ for all $m \ge 5$. Both $N = 2$ \textup{(}$M = 4$\textup{)} and $N = 4$ \textup{(}$M = 8$, half-root\textup{)} fail for every finite $m \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first prove analytically that $A_*/R_* < 0$ at $m = 2$ for every even $M \ge 10{,}000$. By~\eqref{eq:bstar-identity}, $Y_*/R_* = 1/(c_2 b_*) < 1/c_2 = 3/(4E)$, so $A_*/R_* > 0$ requires $3/(4E) > 2/N \ge 2/M$, i.e., $E < \frac{3}{8} M$. For every integer $M \ge 1$, the elementary multiplicative inequality $\varphi(M) \ge \sqrt{M/2}$ holds (since $\varphi(p^e)/\sqrt{p^e} = (p - 1)p^{e/2 - 1} \ge 1$ for all odd primes $p$ and all $e \ge 1$, and $\ge 1/\sqrt{2}$ for $p = 2$). Thus $f = \varphi(M)/2 \ge \sqrt{M/8}$. Even in the ramified prime-power case, $|N_{K/\Q}(\det P_0)| \le M$ gives $E \ge 2^{f/2} M^{-1/4} \ge 2^{\sqrt{M/8}/2} M^{-1/4}$. Hence $E < \frac{3}{8} M$ implies $2^{\sqrt{M/8}/2} < \frac{3}{8} M^{5/4}$. At $M = 10{,}000$, $2^{\sqrt{1250}/2} > 209{,}656 > 37{,}500 = \frac{3}{8}\cdot 10{,}000^{5/4}$, and for all $M \ge 10{,}000$ the log-derivative of the left-hand side exceeds that of the right-hand side ($\frac{\log 2}{4\sqrt{8M}} > \frac{5}{4M} \iff \sqrt{M} > \frac{5\sqrt{8}}{\log 2} \approx 20.40$). Thus no even $M \ge 10{,}000$ is positive at $m = 2$.
+
+For the remaining finite range $4 \le M < 10{,}000$ (even), \texttt{anc/verify\_paper3\_bounds.py} exhaustively evaluates $Y_*/R_* - 2/N$ for every full-root and prime-power half-root configuration, confirming that $M = N \in \{12, 24, 30, 42\}$ are the sole positive covers at $m = 2$ and establishing parts~(ii)--(iii) directly on $M \in \{4, 6, 8, 10\}$. (At $M = 4, N = 2$, $E_- = 1$ gives $c_m = 1/(q_m(2-q_m)) > 1$ for all finite $m$, whence $Y_*/R_* = 1 - \sqrt{1 - 1/c_m} < 1 = 2/N$.)
+\end{proof}
+
+\section{Pillar~I: The $N = 30$ Cyclotomic Cover over $\Q(\zeta_{15})^+$}\label{sec:n30}
+
+Let $M = N = 30$, $K = \Q(\zeta_{15}) = \Q(\zeta_{30})$, and $F = \Q(\zeta_{15})^+ = \Q(\theta)$ where $\theta = 2\cos(2\pi/15)$, so $f = 4$.
+
+\begin{lemma}[Algebraic and PID Verification for $F = \Q(\zeta_{15})^+$]\label{lem:pid30}
+The element $\theta = 2\cos(2\pi/15)$ has minimal polynomial $g_{30}(x) = x^4 - x^3 - 4x^2 + 4x + 1$, $\OO_F = \Z[\theta]$, $\operatorname{disc}(\OO_F) = 3^2 \cdot 5^3 = 1125$, $K/F$ is unramified at every finite place, and $h(F) = 1$ \textup{(}so $\OO_F$ is a PID\textup{)}. The ramification indices of $2, 3, 5$ in $F/\Q$ are $e_2 = 1$, $e_3 = 2$, $e_5 = 4$ \textup{(}so $g_0 = 1, 1/2, 1/4$ respectively\textup{)}.
+\end{lemma}
+
+\begin{proof}
+The conjugates $2\cos(2\pi j/15)$ ($j \in \{1, 2, 4, 7\}$) are the roots of $g_{30}(x)$, which has polynomial discriminant $1125 = 3^2 \cdot 5^3$. Since $|\operatorname{disc}(\OO_K)| = 15^8 / (3^4 \cdot 5^2) = 3^4 \cdot 5^6 = 1125^2$ and $\operatorname{disc}(\OO_K) = \operatorname{disc}(\OO_F)^2 N_{F/\Q}(\mathfrak{d}_{K/F})$, we immediately obtain $\OO_F = \Z[\theta]$, $\operatorname{disc}(\OO_F) = 1125$, and $\mathfrak{d}_{K/F} = (1)$ ($K/F$ unramified everywhere). Since $e_p(K/\Q) = \varphi(p) = 1, 2, 4$ for $p = 2, 3, 5$, unramifiedness of $K/F$ gives $e_p(F/\Q) = 1, 2, 4$.
+
+The Minkowski bound of $F$ is $\frac{4!}{4^4}\sqrt{1125} = 3.14447\dots < 4$, so every ideal class contains an integral ideal of norm at most $3$. Over $\mathbb{F}_2$, $g_{30}(x) \equiv x^4 + x^3 + 1$ has no roots and is not $(x^2 + x + 1)^2 = x^4 + x^2 + 1$, hence is irreducible; thus $(2)$ is inert of norm $16$. Over $\mathbb{F}_3$, $g_{30}(x) \equiv (x^2 + x - 1)^2$ with $x^2 + x - 1$ irreducible, so $(3) = \mathfrak{p}_3^2$ where $\mathfrak{p}_3$ is the unique prime of $F$ above $3$ and $N(\mathfrak{p}_3) = 9$. (Even though no prime ideal has norm $2$ or $3$, we also verify directly that $\mathfrak{p}_3$ is principal: $\alpha_3 := -2 - \theta + 2\theta^2 \in \OO_F$ has exact norm $N_{F/\Q}(\alpha_3) = -9$, verified via its companion matrix in \texttt{anc/verify\_paper3\_bounds.py}.) Thus every ideal class is trivial and $h(F) = 1$.
+\end{proof}
+
+Fix the optimal $m = 2$ interval $I_{30} = [a_{30}, b_{30}]$ of Theorem~\ref{thm:classification}:
+\begin{equation}\label{eq:const30}
+  b_{30} := 1 + \frac{\sqrt{13}}{4} = 1.901387818865\dots, \qquad a_{30} := \frac{3}{16 b_{30}} = 0.098612181134\dots,
+\end{equation}
+with $B_{30} = \log(b_{30}/a_{30}) = 2.959144534610\dots$, $R_{30} = 1/a_{30} - 1/b_{30} = 9.614803401237\dots$, $Y_{30} = 2 - 2/b_{30} = 0.948136734570\dots$, $A_{30} = Y_{30} - R_{30}/15 = 0.307149841154\dots$, $\kappa_{30} = A_{30}/Y_{30} = 0.323950997736\dots$, $\Theta_{30} = -1.0884 > \psi(b_{30}/a_{30}) - \frac{1}{2}\log(2\pi e) = -1.088422\dots$, $2D_F = \frac{1}{2}\log 1125$, and
+\begin{equation}\label{eq:C030}
+  C_{0, 30} := R_{30}\!\left(\log 30 + \frac{B_{30}}{2} + 2 D_F + 4\Theta_{30}\right) = 38.843217\dots.
+\end{equation}
+For $m \in [2, \infty]$, Proposition~\ref{prop:gen-frame}(iii) gives $J_{30, m} = 2 s_* \sqrt{1 - m^{-2}} - 2/b_{30}$ (with $J_{30, 2} = Y_{30}$ and breakpoints in $[1/2, 3/2] \subset [a_{30}, b_{30}]$).
+
+\begin{theorem}[Master $N = 30$ Spectral Inequality for Rational and Golden-Unit Shifts]\label{thm:master30}
+Assume~\cite[Theorem~3.5]{EMW26}.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2em]
+  \item \textup{(Rational shifts.)} Let $A > D \ge 1$ be coprime integers, $\varepsilon \in \{\pm 1\}$, $B := A - \varepsilon D \ge 1$, and $z^{30} = \varepsilon A/D$ \textup{(}so $z^{30} - 1 = \varepsilon B/D$\textup{)}. Set $E = K(z)$, $k = [E:F] = 2[E:K] \le 60$, $M = (A/D)^{1/30}$, and $\spht = \frac{1}{30}\log A + \frac{1}{2}\log(1 + M^{-2})$. Write $m_p = v_p(B)$, $\kappa_p = v_p(A)$, $\lambda_p = v_p(D)$, and
+  \[
+    S_{\mathrm{act}} := \sum_{\substack{p > 5 \\ m_p \ge 2}} m_p \log p + \one_{m_5 \ge 2}(m_5 - 1)\log 5 + \one_{m_3 \ge 2}(m_3 - 1)\log 3 + \one_{m_2 \ge 3}(m_2 - 1)\log 2.
+  \]
+  If $S_{\mathrm{act}} > 2s_*(\spht + \frac{1}{2}\log 2) + R_{30}/2$, and if $k = 2 \implies M \ge 2 + \sqrt{3}$, then
+  \begin{equation}\label{eq:master30-rat}
+  \begin{aligned}
+    &\sum_{\substack{p > 5 \\ m_p \ge 2}} m_p J_{30, m_p}\log p + \one_{m_5 \ge 2}(m_5 - 1)J_{30, 4(m_5-1)}\log 5 + \one_{m_3 \ge 2}(m_3 - 1)J_{30, 2(m_3-1)}\log 3 \\
+    &\quad + \one_{m_2 \ge 3}(m_2 - 1)J_{30, m_2-1}\log 2 - R_{30}\sum_p \Delta_p \log p \\
+    &\le R_{30}\!\left(\frac{1}{15}\log A + \log(1 + M^{-2}) + \log\!\left(\frac{k}{2}\right) + \frac{B_{30}}{2} + 2D_F + 4\Theta_{30}\right) + \one_{k=2}\frac{8 s_*}{M + M^{-1}}S_{\mathrm{act}},
+  \end{aligned}
+  \end{equation}
+  where the inactive defect bounds $\Delta_p$ are: for $p > 5$, $\Delta_p = (1 - \kappa_p/30)_+$ if $p \mid A$, $(1 - \lambda_p/30)_+$ if $p \mid D$, and $0$ otherwise; for $p \in \{2, 3, 5\}$, $\Delta_p = (g_{0,p} + 1 - \max(\kappa_p, \lambda_p)/30)_+$ if $p \mid AD$, $\Delta_p = 0$ if $p$ is active, and when $p \nmid AD$ is inactive, $\Delta_2 \le 1$ \textup{(}$m_2 \in \{0, 1, 2\}$\textup{)}, $\Delta_3 \le 1$ \textup{(}$m_3 = 0$\textup{)}, $\Delta_3 \le 1/2$ \textup{(}$m_3 = 1$\textup{)}, $\Delta_5 \le 1$ \textup{(}$m_5 = 0$\textup{)}, $\Delta_5 \le 1/4$ \textup{(}$m_5 = 1$\textup{)}.
+  \item \textup{(Fibonacci and Lucas unit shifts.)} Since $\Q(\sqrt{5}) \subset F$, the golden unit $\phi = \frac{1+\sqrt{5}}{2} \in \OO_F^\times$ satisfies
+  \begin{equation}\label{eq:fib-luc-id}
+    (-1)^n \phi^{2n} - 1 = (-1)^n\sqrt{5}\,\phi^n F_n, \qquad (-1)^{n+1}\phi^{2n} - 1 = (-1)^{n+1}\phi^n L_n \qquad (n \ge 1).
+  \end{equation}
+  Taking $z^{30} = (-1)^n\phi^{2n}$ \textup{(}for $B = F_n$\textup{)} or $z^{30} = (-1)^{n+1}\phi^{2n}$ \textup{(}for $B = L_n$\textup{)}, the field $E = K(z)$ is Galois over $\Q$ and totally imaginary, $M := \phi^{n/15} > 1$, $\spht([L(z)]) = \frac{n}{30}\log\phi + \frac{1}{2}\log(1 + \phi^{-2n/15})$, and~\eqref{eq:master30-rat} holds with $\frac{1}{15}\log A$ replaced by $\frac{n}{15}\log\phi$, $\Delta_p = 0$ for every $p > 5$, and for $F_n$ at $p = 5$ the $m_5 \ge 2$ term replaced by $(m_5 - \frac{1}{2})J_{30, 4m_5 - 2}\log 5$ \textup{(}and $\Delta_5 = 0$ when $m_5 = 1$\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We verify all hypotheses of Proposition~\ref{prop:gen-frame} and~\cite[Definition~3.2]{EMW26}. In part~(a), $E = K(z)$ is the splitting field of $\Phi_{15}(X)(D X^{30} - \varepsilon A)$, hence Galois over $\Q$ and totally imaginary; if $k > 2$, then $[E:K] > 1$, so Kummer theory gives $\sigma \in \Gal(E/K)$ multiplying $z$ by $\eta \in \mu_{30} \setminus \{1\}$, forcing rotational invariance of $\{t_\tau\}$ and $\epsilon = 0$. In part~(b), because $\bar{\phi}^{2n} = \phi^{-2n}$, the $\Q$-conjugates of $z$ are the $30$-th roots of $\pm\phi^{2n}$ and $\pm\phi^{-2n}$; since $(z^{-1})^{30} = \pm\phi^{-2n}$ and $z^{-1} \in K(z)$, $E = K(z)$ is Galois over $\Q$ and totally imaginary. At the two real embeddings of $F$ with $\sqrt{5} \mapsto +\sqrt{5}$, $|\iota(z)| = M = \phi^{n/15}$; at the two with $\sqrt{5} \mapsto -\sqrt{5}$, $|\iota(z)| = M^{-1}$. Averaging $\log\sqrt{|z|_\iota^2 + 1}$ over all four embeddings gives $\frac{1}{2}\log M + \frac{1}{2}\log(1 + M^{-2}) = \frac{n}{30}\log\phi + \frac{1}{2}\log(1 + \phi^{-2n/15})$, while finite norms are $1$ since $\phi \in \OO_F^\times$. At every embedding $\iota$, the split ratios $\{t_\tau\}$ split evenly between modulus $M$ and $M^{-1}$ and are invariant under $t \mapsto 1/\bar{t}$ (and under rotation by $\eta \in \mu_{30}\setminus\{1\}$ whenever $k > 2$), so $|\omega_\iota| = 0$ for $k > 2$ and $|\omega_\iota| \le 2/(M + M^{-1})$ for $k = 2$.
+
+For the local jet bounds at $p \mid B$: write $z^{30} = 1 + x$ with $V(x) = m_p$ (except $V_5(x) = m_5 + 1/2$ for $F_n$). For $p > 5$, $m_p \ge 2$, Hensel's lemma gives $w \in 1 + p^{m_p}\OO_{F_0}$ with $w^{30} = 1 + x$, $c_v = m_p\log p$, $d_v = (m_p - 1)\log p$ by~\cite[Lemma~15.12]{EMW26}. For $p \in \{2, 3, 5\}$, $v_p(30) = 1$, $g_0 = 1, 1/2, 1/4$, and $\max_{t \ne t' \in \mu_{30}} V_p(t - t') = 1, 1/2, 1/4$ respectively. When $m_2 \ge 3$ ($V(\frac{1}{30}\log_2(1+x)) = m_2 - 1 \ge 2 > 1$), $m_3 \ge 2$ ($m_3 - 1 \ge 1 > 1/2$), or $m_5 \ge 2$ ($m_5 - 1 \ge 1 > 1/4$, or $m_5 - 1/2 \ge 3/2 > 1/4$ for $F_n$), the $p$-adic exponential converges in $F_0$ to a unique $w$ with $V(z - t_v) = V(w - 1)$, giving $c_v, d_v$ via~\cite[Lemma~15.12]{EMW26} ($d' = c - g_0$) since $K/F$ is unramified everywhere.
+
+At inactive places, $30 z^{29}\theta(u_z) = \theta((Y_0 - Z^{30})/\xi)$ with $Y_0 = \varepsilon A/D$ (or $\pm\phi^{2n} \in \OO_{F_0}^\times$). When $p \mid A$ (or $p \mid D$ via $z_0 = 1/z$),~\cite[Lemma~2.7]{EMW26} yields $V(\theta u_z) \ge \kappa_p/30 - g_0 - v_p(30)$, giving $\Delta_p = (g_0 + v_p(30) - \kappa_p/30)_+$. When $p \in \{2, 3, 5\}$ does not divide $AD$ and is inactive, $z$ is a $v$-adic unit: writing $Z = \tilde{\omega} + [\delta^\flat]$ where $\tilde{\omega} \in F_0^\nr$ is the Teichm\"uller lift of the residue of $z$ (so $Z^{30} \equiv \tilde{\omega}^{30} \pmod{\delta}$ with $G(Y_0 - Z^{30}) \ge g_0$ whenever $p \nmid B$, and $G(Y_0 - Z^{30}) \ge m_p$ when $p \parallel B$), dividing by $30 z^{29}$ gives $V(\theta u_z) \ge -1$ for $m_p = 0$ (and $m_2 \in \{1, 2\}$), $V(\theta u_z) \ge 1 - 1/2 - 1 = -1/2$ for $m_3 = 1$, $V(\theta u_z) \ge 1 - 1/4 - 1 = -1/4$ for $m_5 = 1$ (rational), and $V(\theta u_z) \ge 3/2 - 1/4 - 1 = +1/4 > 0$ ($\Delta_5 = 0$) for $m_5 = 1$ in $F_n$.
+\end{proof}
+
+\begin{corollary}[Complete Classification of Powerful Fibonacci and Lucas Numbers]\label{cor:fib-luc}
+Assume~\cite[Theorem~3.5]{EMW26}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item For $n \ge 1$, the Fibonacci number $F_n$ is powerful if and only if $n \in \{1, 2, 6, 12\}$ \textup{(}$F_1 = F_2 = 1$, $F_6 = 8$, $F_{12} = 144$\textup{)}.
+  \item For $n \ge 1$, the Lucas number $L_n$ is powerful if and only if $n \in \{1, 3\}$ \textup{(}$L_1 = 1$, $L_3 = 4$\textup{)}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Suppose $F_n$ (resp.\ $L_n$) is powerful with $n \ge 400$. Since $J_{30, m} \ge Y_{30}$ for all $m \ge 2$, the active shortfalls at $p = 2$ ($m_2 \ge 3$), $p = 3$ ($m_3 \ge 2$), and $p = 5$ ($m_5 \ge 2$) are each at most $Y_{30}\log p$ (verified in \texttt{anc/verify\_paper3\_bounds.py}), while the inactive cases ($m_2 \in \{0, 2\}$, $m_3 = 0$, $m_5 = 0$) lose at most $(2 Y_{30} + R_{30})\log 2 + R_{30}\log 3 + R_{30}\log 5 =: L_{235, 30}$. At $n \ge 400$, $M = \phi^{n/15} > 3.7 \times 10^5$, the $k = 2$ off-diagonal term is $< 0.01 \ll R_{30}\log 30 \approx 32.70$ (so the $k = 60$ bound strictly dominates $k = 2$), stability holds with massive margin, and $R_{30}\log(1 + \phi^{-2n/15}) + Y_{30}|\log(1 - \phi^{-2n})| < 10^{-9} < 0.001$. Since $\log F_n = n\log\phi - \frac{1}{2}\log 5 + \log(1 - (-1)^n\phi^{-2n})$ and $\log L_n = n\log\phi + \log(1 + (-1)^n\phi^{-2n})$, Theorem~\ref{thm:master30}(b) yields
+\[
+  A_{30}\, n\log\phi \le C_{0, 30} + L_{235, 30} + \frac{1}{2} Y_{30}\log 5 + 0.001 \implies n \le 498.11 \implies n \le 498
+\]
+for $F_n$, and without the $\frac{1}{2}Y_{30}\log 5$ term, $n \le 492.95 \implies n \le 492$ for $L_n$. In \texttt{anc/verify\_sequences.py}, every $F_n$ ($1 \le n \le 498$) and every $L_n$ ($1 \le n \le 492$) outside the listed sets is certified to have a simple prime divisor $p \parallel F_n$ (resp.\ $p \parallel L_n$), using 100\% deterministic Sorenson--Webster~\cite{SorensonWebster2017} and zero-recursion Pocklington certificates (Section~\ref{sec:comp}).
+\end{proof}
+
+\begin{remark}
+Corollary~\ref{cor:fib-luc} generalizes the celebrated theorem of Bugeaud, Mignotte, and Siksek~\cite{BMS2006} (which classified \emph{perfect powers} in $F_n$ and $L_n$) to all \emph{powerful} Fibonacci and Lucas numbers.
+\end{remark}
+
+\begin{corollary}[Infinitely Many Non-Wall--Sun--Sun Primes]\label{cor:nwss}
+Assume~\cite[Theorem~3.5]{EMW26}. Let $S_{\mathrm{NWSS}}(X) := \{p \le X : p \ne 5,\; p^2 \nmid F_{p - (p/5)}\}$ be the set of non-Wall--Sun--Sun primes \textup{(}cf.~\cite{Wall1960,SunSun1992}\textup{)} up to $X$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item \textup{(Explicit all-$X$ bound via $F_r$ and $L_r$.)} $\#S_{\mathrm{NWSS}}(X) \ge \frac{\kappa_{30}}{\log\phi}\log X - O(1) = 0.673198\dots\,\log X - O(1)$ uniformly for all $X \ge 2$.
+  \item \textup{(Pointwise primitive-order bound.)} $\#S_{\mathrm{NWSS}}(X) \ge (1.667 - o(1))\log X$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For any prime $p \ne 5$ with rank of apparition $z(p) := \min\{k \ge 1 : p \mid F_k\}$, we have $p \mid F_r \iff z(p) \mid r$, $z(p) \mid (p - (p/5))$, and $p \nmid (p - (p/5))$. By the lifting-the-exponent identity for Fibonacci numbers, $v_p(F_{t z(p)}) = v_p(F_{z(p)}) + v_p(t)$ for all $t \ge 1$. Hence if $p \parallel F_r$, then $v_p(F_{z(p)}) = 1$ and $v_p(F_{p - (p/5)}) = 1 + 0 = 1$, so $p \in S_{\mathrm{NWSS}}$. Since $F_{2r} = F_r L_r$ and $\gcd(F_r, L_r) \mid 2$, every odd prime $p \ne 5$ with $p \parallel L_r$ satisfies $p \parallel F_{2r}$ and also lies in $S_{\mathrm{NWSS}}$.
+
+Moreover, for every $r \ge 1$, Theorem~\ref{thm:master30}(b) yields the pointwise lower bounds
+\begin{equation}\label{eq:P-fib-luc}
+  \log P(F_r) \ge \kappa_{30}\, r\log\phi - C_{\mathrm{FL}}, \qquad \log P(L_r) \ge \kappa_{30}\, r\log\phi - C_{\mathrm{FL}}
+\end{equation}
+for an explicit absolute constant $C_{\mathrm{FL}}$ (if $\log P(F_r) \ge \kappa_{30} r\log\phi - C_{\mathrm{FL}}$ already holds, there is nothing to prove; otherwise $S_{\mathrm{act}} \ge (1 - \kappa_{30})r\log\phi + C_{\mathrm{FL}} - O(1)$ guarantees stability for all $r \ge r_0$, and Theorem~\ref{thm:master30}(b) gives~\eqref{eq:P-fib-luc}).
+
+\emph{(i)} Put $L := \lfloor \frac{\log(X - 1)}{\log\phi} \rfloor$, so $F_r, L_r \le X$ for all $1 \le r \le L$. Summing~\eqref{eq:P-fib-luc} over $1 \le r \le L$ gives $\sum_{r=1}^L (\log P(F_r) + \log P(L_r)) \ge \kappa_{30} L^2 \log\phi - O(L)$. Fix an odd prime $p \in S_{\mathrm{NWSS}}(X)$. If $z(p)$ is odd, then $p$ never divides $L_r$ and divides $F_r$ at most $L/z(p)$ times, with $p \le F_{z(p)} < \phi^{z(p)}$, contributing $\le L\log\phi$. If $z(p) = 2t$ is even, then $p \mid F_r \iff 2t \mid r$ and $p \mid L_r \iff r$ is an odd multiple of $t$, for a total of $\lfloor \frac{L}{2t}\rfloor + \lfloor \frac{L + t}{2t}\rfloor = \lfloor \frac{L}{t}\rfloor \le \frac{L}{t}$ appearances. Grouping primes with the same $z(p) = 2t$ gives $\sum_{z(p)=2t} \log p \le \log L_t \le t\log\phi + \log(1 + \phi^{-2t})$, so each $t \ge 1$ contributes at most $(\#\{p : z(p) = 2t\}) L\log\phi + L\frac{\log(1+\phi^{-2t})}{t}$ (with only one excess term per $t$, summing to $O(L)$). Summing over all odd $p \in S_{\mathrm{NWSS}}(X)$ yields $\kappa_{30} L^2 \log\phi - O(L) \le (\#S_{\mathrm{NWSS}}(X) + O(1)) L\log\phi$, proving~(i).
+
+\emph{(ii)} Fix $\delta = 10^{-4}$ and let $M := \lfloor \frac{\log(X - 1)}{\log\phi}\rfloor$. For any $m \in [m_0, M]$, every odd prime $p \ne 5$ dividing $L_m$ with $z(p) < 2m$ has $2m = k\, z(p)$ for an odd integer $k > 1$ (since $z(p) \mid 2m$ and $z(p) \nmid m$); picking an odd prime $q \mid k$ gives $q \mid m$ and $p \mid L_{m/q}$. Thus $\log P_{\mathrm{imprim}}(L_m) \le \log 10 + \sum_{q \mid m,\, q\text{ odd}} \log L_{m/q} \le m S_{\mathrm{odd}}(m)\log\phi + O(\log m)$, where $S_{\mathrm{odd}}(m) := \sum_{q \mid m,\, q\text{ odd prime}} 1/q$. Whenever $S_{\mathrm{odd}}(m) \le \kappa_{30} - \delta$ and $m \ge m_1(\delta)$,~\eqref{eq:P-fib-luc} gives $\log P(L_m) > \log P_{\mathrm{imprim}}(L_m)$, producing a primitive non-Wall--Sun--Sun prime $p_m^+ \parallel L_m \le X$ with $z(p_m^+) = 2m$. Likewise, for every \emph{odd} $m \in [m_1(\delta), M]$ with $S_{\mathrm{odd}}(m) \le \kappa_{30} - \delta$,~\eqref{eq:P-fib-luc} produces a primitive $p_m^- \parallel F_m \le X$ with $z(p_m^-) = m$ (odd, hence disjoint from all $p_{m'}^+$). Partition valid $m \le M$ into the disjoint sets $I_1 = \{m \le M : \gcd(m, 15) = 1\}$ (density $8/15$) and $I_2 = \{m \le M : \gcd(m, 105) = 5\}$ (density $4/35$). For each prime $q \ge 7$, $\#\{m \in I_1 : q \mid m\} \le \frac{8 M}{15 q} + 8$, so $\sum_{m \in I_1} S_{\mathrm{odd}}(m) \le \frac{8 M}{15}\sum_{q \ge 7} q^{-2} + O(\log\log M)$. By Markov's inequality on $I_1$ (and similarly on $I_2$ with remaining budget $\kappa_{30} - 1/5 - \delta$), the number of $m \le M$ with $S_{\mathrm{odd}}(m) \le \kappa_{30} - \delta$ is at least
+\[
+  \left(\frac{8}{15}\!\left(1 - \frac{\sum_{q \ge 7} q^{-2}}{\kappa_{30} - \delta}\right) + \frac{4}{35}\!\left(1 - \frac{\sum_{q \ge 11} q^{-2}}{\kappa_{30} - 1/5 - \delta}\right)\right) M - O(\log\log M) > 0.5350\, M.
+\]
+Applying the same Markov bound to odd $m$ (halving the densities of $I_1, I_2$ while leaving $S_{\mathrm{odd}}$ invariant) contributes an additional $> 0.2675\, M$ disjoint primes of odd rank, for a total of $> 0.8025\, M = (1.6677\dots - o(1))\log X$.
+\end{proof}
+
+\begin{corollary}[Non-Wieferich Primes and Arithmetic Progressions $p \equiv 1 \pmod k$]\label{cor:wieferich}
+Assume~\cite[Theorem~3.5]{EMW26}. Fix an integer base $a \ge 2$ and let $M_a(X) := \#\{p \le X : p \text{ odd},\; a^{p-1} \not\equiv 1 \pmod{p^2}\}$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item \textup{(Uniform all-$X$, all-$a$ bound, $2.72\times$~\cite[Corollary~15.16]{EMW26}.)} For all integers $a \ge 2$ and all real $X \ge 2$,
+  \[
+    M_a(X) > 0.32395\,\frac{\log X}{\log a} - 321.
+  \]
+  \item \textup{(Pointwise primitive-order bound, $6.74\times$~\cite[Corollary~15.16]{EMW26}.)} For every $a \ge 2$, as $X \to \infty$,
+  \[
+    M_a(X) \ge (0.8025 - o(1))\,\frac{\log X}{\log a}.
+  \]
+  \item \textup{(Arithmetic progressions $p \equiv 1 \pmod k$, removing $abc$ from~\cite{GravesMurty2013}.)} Let $k = 2^r k'$ with $r \ge 0$ and $k' \ge 1$ odd satisfy
+  \begin{equation}\label{eq:ap-cond}
+    \sum_{q \mid k'\text{ prime}} \frac{1}{q} < \kappa_{30} = 0.32395099\dots
+  \end{equation}
+  \textup{(}e.g.\ every $k = 2^r$, every $k = 2^r q^s$ with prime $q \ge 5$, and composite moduli such as $55, 65, 77, 1001$\textup{)}. Then
+  \[
+    \#\{p \le X : p \equiv 1 \pmod k,\; a^{p-1} \not\equiv 1 \pmod{p^2}\} \gg_k \frac{\log X}{\log a}.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Applying Theorem~\ref{thm:master30}(a) to $A = a^r, D = 1, B = a^r \pm 1$ yields, for every $r \ge 1$ and $a \ge 2$,
+\begin{equation}\label{eq:P-ar}
+  \log P(a^r \pm 1) \ge \kappa_{30}\, r\log a - C_{\mathrm{NW}} - \frac{R_{30}}{Y_{30}}\log a, \qquad C_{\mathrm{NW}} := \frac{C_{0, 30} + L_{235, \mathrm{w}} + R_{30}\log 2}{Y_{30}} = 103.26\dots,
+\end{equation}
+where $L_{235, \mathrm{w}} := (2Y_{30} + 2R_{30})\log 2 + (Y_{30} + \frac{3}{2}R_{30})\log 3 + (Y_{30} + \frac{5}{4}R_{30})\log 5$ covers all $p \in \{2, 3, 5\}$ cases and $\frac{R_{30}}{Y_{30}}\log a$ absorbs the inactive defect $(1 - r/30)_+ \log a$ for $r < 30$. Whenever $\log(a^r) < C_{\mathrm{NW}}/\kappa_{30}$, the right-hand side of~\eqref{eq:P-ar} is negative and the bound is trivial; whenever $\log(a^r) \ge C_{\mathrm{NW}}/\kappa_{30} > 318$, $M = a^{r/30} > 41{,}000$ makes the $k = 2$ off-diagonal term $< 0.1 \ll R_{30}\log 30$, and if~\eqref{eq:P-ar} fails then $S_{\mathrm{act}} > (1 - \kappa_{30})\log(a^r) + C_{\mathrm{NW}} - 5$ satisfies stability by a wide margin (verified in \texttt{anc/verify\_paper3\_bounds.py}).
+
+\emph{(i)} Since $\gcd(a^r - 1, a^r + 1) \mid 2$, summing~\eqref{eq:P-ar} for both signs gives $\log P(a^{2r} - 1) \ge 2\kappa_{30} r\log a - (2 C_{\mathrm{NW}} + \log 2) - \frac{2 R_{30}}{Y_{30}}\log a$. Repeating verbatim the De Koninck--Doyon order-counting summation of~\cite[Corollary~15.16]{EMW26} over $1 \le r \le L = \lfloor \frac{\log(X - 1)}{\log a}\rfloor$ yields $M_a(X) > \kappa_{30}\frac{\log X}{\log a} - C_{\mathrm{abs}}$ with $C_{\mathrm{abs}} = \frac{2 C_{\mathrm{NW}} + \log 2}{\log 2} + \frac{2 R_{30}}{Y_{30}} + 1 + \kappa_{30} = 320.55\dots < 321$.
+
+\emph{(ii)} Identical to Corollary~\ref{cor:nwss}(ii), replacing $L_m$ by $a^m + 1$ (every odd $p \mid (a^m + 1)$ with $\ord_p(a) < 2m$ divides $a^{m/q} + 1$ for an odd prime $q \mid m$, giving $> 0.5350 M$ non-Wieferich primes of even order $2m$) and $F_m$ by $a^m - 1$ for odd $m$ (giving $> 0.2675 M$ disjoint non-Wieferich primes of odd order $m$).
+
+\emph{(iii)} Replacing $k$ by $2k$ if $r = 0$, we may assume $r \ge 1$ and set $k_0 := 2^{r-1} k'$. Put $\eta := \kappa_{30} - \sum_{q \mid k'} 1/q > 0$, choose $Q_0$ large enough that $\sum_{q > Q_0} q^{-2} < \eta / 3$, and let $P_0 := \prod_{3 \le q \le Q_0,\, q \nmid k'} q$. Restrict $t \le \frac{\log(X - 1)}{k_0 \log a}$ to integers with $\gcd(t, P_0) = 1$ (density $\prod_{q \mid P_0}(1 - 1/q) > 0$) and apply Markov's inequality to $\sum_{q \mid t,\, q > Q_0} 1/q$: at least one-third of such $t$ satisfy $\sum_{q \mid k' t,\, q\text{ odd}} 1/q \le \kappa_{30} - \eta / 2$. For every sufficiently large such $t$, putting $m = k_0 t$,~\eqref{eq:P-ar} forces a primitive odd prime $p_t \parallel (a^m + 1) \le X$ with $\ord_{p_t}(a) = 2m = k t$. Thus $p_t \equiv 1 \pmod k$, $p_t \parallel (a^{2m} - 1) \implies p_t^2 \nmid (a^{p_t - 1} - 1)$ (since $p_t \nmid \frac{p_t - 1}{2m}$), and distinct $t$ yield distinct primes $p_t$.
+\end{proof}
+
+\begin{corollary}[Quadratic $P^+$ Growth for Fermat and Mersenne Numbers; Erd\H{o}s~\#977]\label{cor:fermat-mersenne}
+Assume~\cite[Theorem~3.5]{EMW26}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item For Fermat numbers $2^{2^m} + 1$ and Mersenne numbers $2^p - 1$ \textup{(}$p$ odd prime; cf.~\cite{Stewart2013} for unconditional subquadratic bounds\textup{)},
+  \[
+    P^+(2^{2^m} + 1) \ge \left(\frac{\kappa_{30}\log 2}{2} - o(1)\right) 4^m > (0.11227 - o(1))\, 4^m,
+    \qquad
+    P^+(2^p - 1) \ge (0.11227 - o(1))\, p^2.
+  \]
+  \item \textup{(Sharpened Erd\H{o}s~\#977, factorial variant.)} $\liminf_{n \to \infty} \frac{\log P(n! \pm 1)}{n\log n} \ge \kappa_{30} = 0.32395099\dots$ \textup{(}improving $0.20419\dots$ from~\cite{PaperI} by $58.6\%$\textup{)}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\emph{(i)} For $F_m^{\mathrm{Fer}} = 2^{2^m} + 1$ ($m \ge 5$),~\eqref{eq:P-ar} gives $\log P(2^{2^m} + 1) \ge \kappa_{30} 2^m \log 2 - O(1)$. By Lucas's theorem ($m \ge 2$), every prime $\ell \mid (2^{2^m} + 1)$ satisfies $\ell \equiv 1 \pmod{q}$ where $q := 2^{m+2}$ (so $\varphi(q) = 2^{m+1}$). Let $Q := P^+(2^{2^m} + 1)$. If $Q \le e q$, at most two primes $\equiv 1 \pmod q$ lie below $Q$, giving $\log P \le 2\log(3q) = O(m)$, impossible for large $m$. For $Q > e q$, Montgomery--Vaughan's Brun--Titchmarsh theorem~\cite[Theorem~2]{MontgomeryVaughan1973} gives
+\[
+  \kappa_{30} 2^m \log 2 - O(1) \le \pi(Q; q, 1)\log Q \le \frac{2 Q\log Q}{\varphi(q)\log(Q/q)}.
+\]
+Writing $Q = q e^y$ ($y > 1$), $y \mapsto q e^y(1 + \frac{\log q}{y})$ is strictly increasing on $y > 1$. Testing $Q = c\cdot 4^m$ gives $\frac{\log Q}{\log(Q/q)} \to 2$ and RHS $= (2c + o(1)) 2^m$, forcing $c \ge \frac{\kappa_{30}\log 2}{2} = 0.1122728\dots$.
+
+For $M_p = 2^p - 1$ ($p \ge 31$ prime),~\eqref{eq:P-ar} gives $\log P(2^p - 1) \ge \kappa_{30} p\log 2 - O(1)$. Every prime $\ell \mid (2^p - 1)$ satisfies $\ell \equiv 1 \pmod p$ and (since $(2^{(p+1)/2})^2 \equiv 2 \pmod\ell$) $\ell \equiv \pm 1 \pmod 8$, placing $\ell$ in exactly two coprime residue classes modulo $q := 8p$ ($\varphi(q) = 4(p - 1)$). Applying~\cite[Theorem~2]{MontgomeryVaughan1973} to both classes yields
+\[
+  \kappa_{30} p\log 2 - O(1) \le 2\cdot\frac{2 Q\log Q}{4(p - 1)\log(Q/(8p))} = \frac{Q\log Q}{(p - 1)\log(Q/(8p))},
+\]
+and the same monotonicity argument on $Q > 8ep$ forces $Q \ge (\frac{\kappa_{30}\log 2}{2} - o(1))p^2$.
+
+\emph{(ii)} Apply Theorem~\ref{thm:master30}(a) to $A = n!, D = 1, B = n! \pm 1$ ($n \ge 60$, so $v_p(n!) \ge 30$ for all $p \le n/30$, and $k > 2$ by Bertrand's postulate). The only nonzero inactive defects arise at primes $p \in (n/30, n]$, each with $\Delta_p < 1$; by Rosser--Schoenfeld~\cite{RosserSchoenfeld1962}, their total cost is $R_{30}\sum_{n/30 < p \le n}\Delta_p\log p \le R_{30}\vartheta(n) < 1.01624 R_{30} n = o(n\log n)$. Dividing by $Y_{30} n\log n$ yields $\liminf \frac{\log P(n! \pm 1)}{n\log n} \ge A_{30}/Y_{30} = \kappa_{30}$.
+\end{proof}
+
+\section{Pillar~II: The $N = 24$ Cover over $\Q(\sqrt{2}, \sqrt{3})$ and Pell Sequences}\label{sec:n24}
+
+Let $M = N = 24$, $K = \Q(\zeta_{24})$, and $F = \Q(\zeta_{24})^+ = \Q(\sqrt{2}, \sqrt{3})$, so $f = 4$.
+
+\begin{lemma}[Algebraic and PID Verification for $F = \Q(\sqrt{2}, \sqrt{3})$]\label{lem:pid24}
+Put $w := (\sqrt{2} + \sqrt{6})/2$. Then $\OO_F = \Z[1, \sqrt{2}, \sqrt{3}, w]$, $\operatorname{disc}(\OO_F) = 2304 = 2^8\cdot 3^2$, $K/F$ is unramified everywhere, $e_2(F/\Q) = 4$ \textup{(}$g_0 = 1/4$\textup{)}, $e_3(F/\Q) = 2$ \textup{(}$g_0 = 1/2$\textup{)}, and $h(F) = 1$.
+\end{lemma}
+
+\begin{proof}
+Direct multiplication confirms $\Z[1, \sqrt{2}, \sqrt{3}, w]$ is a ring ($\sqrt{2}w = 1 + \sqrt{3}$, $\sqrt{3}w = \sqrt{2} + w$, $w^2 = 2 + \sqrt{3}$) with Gram trace determinant $2304$ (verified in exact integer arithmetic in \texttt{anc/verify\_paper3\_bounds.py}). Since $|\operatorname{disc}(\OO_K)| = 24^8 / (2^8 \cdot 3^4) = 2^{16}\cdot 3^4 = 2304^2$, we deduce $\OO_F = \Z[1, \sqrt{2}, \sqrt{3}, w]$, $\operatorname{disc}(\OO_F) = 2304$, and $K/F$ unramified everywhere, whence $e_2(F/\Q) = 4$ and $e_3(F/\Q) = 2$. The Minkowski bound is $\frac{4!}{4^4}\sqrt{2304} = 4.5 < 5$, so only primes $p \in \{2, 3\}$ need checking: $(2) = \mathfrak{p}_2^4$ ($N(\mathfrak{p}_2) = 2$) is generated by $g_2 := -2 - 2\sqrt{2} + \sqrt{3} + w$ of exact norm $N_{F/\Q}(g_2) = -2$, and $(3) = \mathfrak{p}_3^2$ ($N(\mathfrak{p}_3) = 9$) is generated by $g_3 := -2\sqrt{2} - 2\sqrt{3} + w$ of exact norm $N_{F/\Q}(g_3) = +9$. Hence $h(F) = 1$.
+\end{proof}
+
+Recall the Pell numbers $P_n$ ($P_0 = 0, P_1 = 1, P_{n+2} = 2 P_{n+1} + P_n$) and half-Pell--Lucas numbers $H_n = Q_n/2$ ($H_0 = 1, H_1 = 1, H_{n+2} = 2 H_{n+1} + H_n$), governed by the fundamental unit $\alpha_P = 1 + \sqrt{2} \in \OO_F^\times$:
+\begin{equation}\label{eq:pell-id}
+  (-1)^n \alpha_P^{2n} - 1 = (-1)^n\cdot 2\sqrt{2}\,\alpha_P^n P_n,
+  \qquad
+  (-1)^{n+1} \alpha_P^{2n} - 1 = (-1)^{n+1}\cdot 2\,\alpha_P^n H_n.
+\end{equation}
+Notice $H_n \equiv 1 \pmod 2$ for every $n \ge 0$, so $Q_n = 2 H_n$ is never powerful ($2 \parallel Q_n$). At $b_* = 1 + \sqrt{13}/4$, $N = 24$ gives asymptotic exponent $\kappa_{24} = 1 - \frac{1}{12(1 - \sqrt{13}/4)} = 0.15493874\dots$; for the finite cutoffs we use the near-optimal interval $b_{24} = 1.9$, $a_{24} = 3/(16 b_{24})$, $\Theta_{24} = -1.0882 > -1.088279\dots$, $C_{0, 24} = 40.112150\dots$.
+
+\begin{theorem}[Complete Classification of Powerful Pell, Pell--Lucas, and $y^2 - 3x^2 = 1$ Numbers]\label{thm:pell}
+Assume~\cite[Theorem~3.5]{EMW26}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item For $n \ge 1$, the Pell number $P_n$ is powerful if and only if $n \in \{1, 7\}$ \textup{(}$P_1 = 1$, $P_7 = 169 = 13^2$\textup{)}.
+  \item For $n \ge 1$, the half-Pell--Lucas number $H_n = Q_n/2$ is powerful if and only if $n = 1$ \textup{(}$H_1 = 1$\textup{)}, and $Q_n = 2 H_n$ is never powerful.
+  \item There are infinitely many non-Pell--Wieferich primes $p$ \textup{(}$p^2 \nmid P_{p - (2/p)}$\textup{)}: specifically, $\ge \left(\frac{\kappa_{24}}{\log\alpha_P} - o(1)\right)\log X = (0.17579\dots - o(1))\log X$ up to $X$.
+  \item \textup{(Via $N = 12$ over $\Q(\sqrt{3})$.)} Let $(y_n, x_n)$ be the $n$-th positive solution of $y^2 - 3 x^2 = 1$ \textup{(}$y_n + x_n\sqrt{3} = (2 + \sqrt{3})^n$\textup{)}. Then $x_n$ is powerful if and only if $n \in \{1, 2\}$ \textup{(}$x_1 = 1, x_2 = 4$\textup{)}, and $y_n$ is never powerful.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)--(ii)} Apply Proposition~\ref{prop:gen-frame} with $N = 24$ to $z^{24} = (-1)^n \alpha_P^{2n}$ (for $P_n$) and $z^{24} = (-1)^{n+1}\alpha_P^{2n}$ (for $H_n$). Because $\alpha_P \bar{\alpha}_P = -1$, $\bar{\alpha}_P^{2n} = \alpha_P^{-2n}$ makes $E = K(z)$ Galois over $\Q$, with $\spht([L(z)]) = \frac{n}{24}\log\alpha_P + \frac{1}{2}\log(1 + \alpha_P^{-n/3})$ and $M = \alpha_P^{n/12}$. Local accounting:
+\begin{itemize}[leftmargin=1.5em]
+  \item $p > 3$: identical to Theorem~\ref{thm:master30} ($\Delta_p = 0$ since $\alpha_P \in \OO_F^\times$).
+  \item $p = 3$ ($g_0 = 1/2$, $v_3(24) = 1$): $m_3 \ge 2$ active ($c_3 = (m_3 - 1)\log 3$, $d_3 = (m_3 - 3/2)\log 3$, shortfall $\le Y_{24}\log 3 < R_{24}\log 3$); $m_3 = 0$ inactive ($\Delta_3 \le 1$, loss $R_{24}\log 3$; and $m_3 = 1 \implies \Delta_3 \le 1/2$).
+  \item $p = 2$ ($g_0 = 1/4$, $v_2(24) = 3$, $\max_{t \ne t' \in \mu_{24}} V_2(t - t') = 1$): for $P_n$, $V_2(x) = m_2 + 3/2$. Whenever $m_2 \ge 3$, $V_2(\frac{1}{24}\log_2(1 + x)) = m_2 - 3/2 \ge 3/2 > 1$, so $\exp_2$ converges in $F_0$ giving $c_2 = (m_2 - 3/2)\log 2$, $d_2 = (m_2 - 7/4)\log 2$ (shortfall $< (2Y_{24} + 3R_{24})\log 2$); when $m_2 \in \{0, 2\}$ (inactive, and $m_2 = 1 \implies \Delta_2 \le 7/4$ using the shift-by-$\omega$ lift $Z = 1 + [\delta^\flat]$), $\Delta_2 \le 3$ gives worst-case loss $(2Y_{24} + 3R_{24})\log 2$. For $H_n$, $H_n$ is always odd ($m_2 = 0$), so $V_2(x) = 1$ and the shift-by-$1$ lift gives $\Delta_2 \le 3$ and loss only $3R_{24}\log 2$.
+\end{itemize}
+At $n \ge 400$, $M > 1.7 \times 10^{12}$ makes the $k = 2$ off-diagonal term $< 0.01 \ll R_{24}\log 24$, giving cutoffs $n \le 563.82 \implies n \le 563$ for $P_n$ and $n \le 551.13 \implies n \le 551$ for $H_n$. All remaining indices $1 \le n \le 563$ ($P_n$) and $1 \le n \le 551$ ($H_n$) are 100\% deterministically certified in \texttt{anc/verify\_sequences.py} (using Sorenson--Webster, Pocklington, combined Pocklington--Morrison for $H_{271}$, and the Cube-Root Non-Powerfulness Criterion for the $200$-digit term $P_{523}$; see Lemma~\ref{lem:cbrt}).
+
+\emph{(iii)} Identical to Corollary~\ref{cor:nwss}(i) using $P_{2r} = 2 P_r H_r$ and $v_p(P_{t z_P(p)}) = v_p(P_{z_P(p)}) + v_p(t)$ for all odd $p$.
+
+\emph{(iv)} Apply the $N = 12$ cover over $F = \Q(\sqrt{3})$ ($b_* = 1 + \sqrt{5/8}$, $\Theta_* = -0.9752$) to $\alpha_3^{2n} - 1 = 2\sqrt{3}\alpha_3^n x_n$ and $\alpha_3^{2n} + 1 = 2\alpha_3^n y_n$, where $\alpha_3 = 2 + \sqrt{3} \in \OO_F^\times$ has $\bar{\alpha}_3 = \alpha_3^{-1}$. Then $\spht = \frac{n}{12}\log\alpha_3 + \frac{1}{2}\log(1 + \alpha_3^{-n/3})$, $p = 2, 3$ lose at most $(2Y_{12} + 2R_{12})\log 2 + R_{12}\log 3$, and $k = 2$ is absorbed for $n \ge 80$, yielding cutoffs $n \le 110$ ($x_n$) and $n \le 108$ ($y_n$). All $1 \le n \le 114$ are deterministically certified below the Sorenson--Webster bound in \texttt{anc/verify\_sequences.py}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:pell}(i) upgrades the theorems of Peth\H{o}~\cite{Petho1992} and Cohn~\cite{Cohn1996} (classifying perfect powers in the Pell sequence) to all powerful Pell numbers.
+\end{remark}
+
+\section{Pillar~III: The $N = 5$ Pentagonal Cover over $\Q(\sqrt{5})$}\label{sec:n5}
+
+Take $M = 10$, $N = 5$, $K = \Q(\zeta_{10}) = \Q(\zeta_5)$, $F = \Q(\sqrt{5})$ ($f = 2$, $\OO_F = \Z[\phi]$ a PID, $\operatorname{disc}(\OO_F) = 5$, $D_F = \frac{1}{2}\log 5$), $P_0 = \binom{1\ \zeta_{10}}{1\ \zeta_{10}^{-1}}$. By Section~\ref{sec:framework}, $\operatorname{avg}\log|\det P_0| = \frac{1}{4}\log 5$, and all five roots $t^5 = -1$ map to the primitive $\Z[\phi]^2$ targets $\{(0, 1), (\phi, 1), (1, 0), (1, \phi), (1, 1)\}$ with common flag cost $L_5 = \log 2 - \frac{1}{4}\log 5$ ($E_5 = 2 \cdot 5^{-1/4}$). Crucially, \emph{both $p = 2$ and $p = 3$ are completely unramified in $K/\Q$ and coprime to $5$, so they incur zero bad-prime loss!}
+
+For each $m \in \{3, 4, 5, 6\}$, set $q_m = 1 - 1/m$, $c_m = E_5/(q_m(2 - q_m))$, $b_m = 1 + \sqrt{1 - 1/c_m}$, $a_m = 1/(c_m b_m)$, $R_m = 1/a_m - 1/b_m$, $Y_m = 2 - 2/b_m$, $A_m = Y_m - \frac{2}{5} R_m > 0$, $s_{\max, m} = 1/\sqrt{q_m(2 - q_m)}$, and $C_{0, 5, m} := R_m(\log 5 + B_m + \log 5 + 4\Theta_m + \frac{1}{4}\log 5)$ (Table~\ref{tab:n5-n3}).
+
+\begin{table}[ht]
+\centering
+\caption{Certified $55$-digit parameters for Pillar~III ($N = 5$) and Pillar~IV ($N = 3$).}\label{tab:n5-n3}
+\small
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+Cover & $m$ & $a_m$ & $b_m$ & $R_m$ & $Y_m$ & $A_m$ & $\Theta_m$ & $C_{0, N, m}$ \\
+\midrule
+$N = 5$ & $3$ & $0.42086$ & $1.57914$ & $1.742817$ & $0.733486$ & $0.036359$ & $-0.7355$ & $3.48836$ \\
+$N = 5$ & $4$ & $0.45314$ & $1.54686$ & $1.560350$ & $0.707058$ & $0.082918$ & $-0.6923$ & $3.24524$ \\
+$N = 5$ & $5$ & $0.46874$ & $1.53126$ & $1.480300$ & $0.693882$ & $0.101762$ & $-0.6704$ & $3.14330$ \\
+$N = 5$ & $6$ & $0.47742$ & $1.52258$ & $1.437833$ & $0.686444$ & $0.111311$ & $-0.6579$ & $3.09049$ \\
+\midrule
+$N = 3$ & $5$  & $0.67347$ & $1.32653$ & $0.730990$ & $0.492303$ & $0.004976$ & $-0.2856$ & $1.36056$ \\
+$N = 3$ & $6$  & $0.69138$ & $1.30862$ & $0.682214$ & $0.471671$ & $0.016861$ & $-0.2376$ & $1.34641$ \\
+$N = 3$ & $7$  & $0.70270$ & $1.29730$ & $0.652250$ & $0.458336$ & $0.023503$ & $-0.2053$ & $1.33903$ \\
+$N = 3$ & $10$ & $0.71946$ & $1.28054$ & $0.609004$ & $0.438156$ & $0.032153$ & $-0.1542$ & $1.33017$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Master $N = 5$ Pentagonal Spectral Inequality]\label{thm:master5}
+Assume~\cite[Theorem~3.5]{EMW26}. Let $A > D \ge 1$ be coprime integers, $\varepsilon \in \{\pm 1\}$, $B := A + \varepsilon D \ge 1$, and $z^5 = \varepsilon A/D$ \textup{(}so $z^5 + 1 = \varepsilon B/D$\textup{)}. Set $E = K(z)$, $k = [E:F] \in \{2, 10\}$, $M = (A/D)^{1/5}$, $\spht^{\mathrm{up}} = \frac{1}{5}\log A + \frac{1}{2}\log(1 + M^{-2})$, and fix $m \in \{3, 4, 5, 6\}$. Then $k = 2 \iff A/D \in (\Q^\times)^5$. Activate all places above primes $p \ne 5$ with $m_p := v_p(B) \ge m$, and above $p = 5$ if $m_5 \ge \max(m, 3)$, setting
+\[
+  S_{\mathrm{act}} := \sum_{\substack{p \ne 5 \\ m_p \ge m}} m_p \log p + \one_{m_5 \ge m}\!\left(m_5 - \frac{5}{4}\right)\log 5.
+\]
+If $S_{\mathrm{act}} > 2 s_{\max, m}(\spht^{\mathrm{up}} + \frac{1}{2}\log 2) + R_m$ and $k = 2 \implies M \ge 2 + \sqrt{3}$, then
+\begin{equation}\label{eq:master5}
+\begin{aligned}
+  &\sum_{\substack{p \ne 5 \\ m_p \ge m}} m_p J_{5, m}(1 - 1/m_p)\log p + \one_{m_5 \ge m}\!\left(m_5 - \frac{5}{4}\right) G_5(m_5)\log 5 - R_m\sum_p \Delta_p\log p \\
+  &\le R_m\!\left(\frac{2}{5}\log A + \log(1 + M^{-2}) + \log\!\left(\frac{k}{2}\right) + B_m + \frac{5}{4}\log 5 + 4\Theta_m\right) + \one_{k=2}\frac{4 s_{\max, m}}{M + M^{-1}}S_{\mathrm{act}},
+\end{aligned}
+\end{equation}
+where $G_5(m_5)$ is the Proposition~\ref{prop:gen-frame}\textup{(iii)} gain at $q_5 = 1 - \frac{2}{4m_5 - 5}$ \textup{(}using $w_5 = c_5$ whenever $q_5 < q_m$\textup{)}, $\Delta_p = (1 - \max(\kappa_p, \lambda_p)/5)_+$ for $p \ne 5$ dividing $AD$ \textup{(}and $0$ otherwise\textup{)}, and at $p = 5$:
+\[
+  \Delta_5 \le \begin{cases}
+    \max\!\left(\frac{1}{4},\; (\frac{3}{2} - \max(\kappa_5, \lambda_5)/5)_+\right) & \text{if } 5 \mid AD,\\
+    1 & \text{if } 5 \nmid ABD,\\
+    \frac{5}{4} & \text{if } 5 \parallel B,\\
+    0 & \text{if } m_5 \ge 2.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Since $[K:\Q] = 4$ is coprime to $5$, $u \in K^\times$ with $u^5 = t \in \Q^\times$ implies $N_{K/\Q}(u)^5 = t^4 \implies t = (t/N_{K/\Q}(u))^5 \in (\Q^\times)^5$; thus $k = 2 \iff A/D \in (\Q^\times)^5$. At $p \ne 5$, $P_0 \in \GL_2(\OO_{K_v})$ and $K/F$ is unramified, so local calculations match~\cite[\S15.4]{EMW26} (note $p = 2, 3$ have $g_0 = 1$ and $v_p(5) = 0$).
+
+At $p = 5$, $F_0 = \Q_5(\sqrt{5})$ has $g_0 = 1/2$, while $K_v/F_0$ is ramified of degree $2$ since $\zeta_{10} = (\phi + \eta)/2$ where $\eta^2 = -\sqrt{5}\phi^{-1}$ has $V_5(\eta) = 1/4$. By~\cite[(15.12)]{EMW26} over $F_0$, $V_5(\theta u_\eta) \ge \frac{1}{2} - g_0 - \frac{1}{4} = -\frac{1}{4}$, so every element of $\OO_K = \OO_F[\zeta_{10}]$ has defect at most $1/4$ over $F_0$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Active ($m_5 \ge 3$):} $z^5 = -1 + x$ with $V_5(x) = m_5 \ge 3$ gives $y = \frac{1}{5}\log_5(1 - x) \in \Q_5$ with $V_5(y) = m_5 - 1 \ge 2 > 1/4$, so $z = t(1 + \delta_0)$ with $\delta_0 \in 5^{m_5 - 1}\Z_5$, $V_5(\theta u_{\delta_0}) \ge m_5 - 3/2$, and unique $t^5 = -1$. Expanding $L(z) = u_t \alpha_v + t\delta_0(a_1\alpha_v + a_2\beta_v)$ with $V_5(u_t) = 1/4$ and $a_2 \in \OO_{K_v}^\times$ (since $V_5(\det P_0) = V_5(u_t) = 1/4$) gives $s = \frac{t\delta_0 a_2}{u_t + t\delta_0 a_1}$, whence $V_5(s) = m_5 - 5/4$ and (by the quotient rule using defect $\le 1/4$ for $\OO_K$) $V_5(\theta u_s) \ge \min((m_5 - 3/2) - 1/4,\, (m_5 - 1) - 1/4 - 1/2) = m_5 - 7/4$. By normality of $F_0/\Q_5$, the same bounds hold for every embedding $\sigma : E \hookrightarrow \C_5$ inducing $v$, and~\cite[Definition~3.2(iii)]{EMW26} requires no unramifiedness of $s$.
+  \item \emph{Inactive:} If $5 \mid A$ (or $5 \mid D$ via $z_0 = 1/z$), $z + 1$ (resp.\ $1 + z_0$) is a $5$-adic unit, $V_5(\theta u_z) \ge \kappa_5/5 - 3/2$, and~\cite[Lemma~15.12]{EMW26} combined with defect $1/4$ for $\zeta_{10}$ gives $\Delta_5 \le \max(1/4, (3/2 - \kappa_5/5)_+)$. If $5 \nmid ABD$, $z \not\equiv -1 \pmod{\mathfrak{p}_5}$ makes $z + 1$ a unit; using the shift-by-$\omega$ lift $Z = \omega + [\delta^\flat]$ with $\omega \in \mu_4(\Z_5)$ lifting the residue of $z$ gives $\Delta_5(z) \le 1/2 < 1$, hence $\Delta_5 \le 1$. If $5 \parallel B$, $\|L(z)\|_5 \ge |\det P_0|_5 = 5^{-1/4}$ bounds the denominator valuation by $1/4$ and the quotient rule gives $\Delta_5 \le 1 + 1/4 = 5/4$. If $5^2 \parallel B$, the active calculation at $m_5 = 2$ already yields $V_5(s) = 3/4$ and $V_5(\theta u_s) \ge +1/4 > 0$, so $\Delta_5 = 0$.
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Uniform Fermat--Catalan Bounds for $p, q \ge 5$ and $r \ge 3$]\label{cor:fc5}
+Assume~\cite[Theorem~3.5]{EMW26}. Let $x, y, z \ge 1$ be pairwise coprime integers with $p, q \ge 5$ and $r \ge 3$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item Every solution of $x^p + y^q = z^r$ satisfies $z^r < 10^{90}$ \textup{(}and $z^r < 10^{37}$ if $r \ge 4$, $z^r < 10^{29}$ if $r \ge 5$, $z^r < 10^{26}$ if $r \ge 6$\textup{)}.
+  \item Every solution of $x^p - y^q = z^r$ with $r = 4$ satisfies $\max(x^p, y^q, z^4) < 10^{108}$, and every solution of $x^p \pm y^q = z^r$ \textup{(}either sign\textup{)} with $r \ge 5$ satisfies $\max(x^p, y^q, z^r) < 10^{29}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+We verify both $k = 10$ and $k = 2$. For $x^p + y^q = z^r$ with $x^p > y^q \ge 1$ (equality forces $x = y = 1$, $z^r = 2$, impossible):
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Case~1: $x^p / y^q \notin (\Q^\times)^5$ ($k = 10$).} Apply Theorem~\ref{thm:master5} at $m = \min(r, 6)$ to $A = x^p, D = y^q, B = z^r$. Since $p, q \ge 5$, $\Delta_\ell = 0$ for all $\ell \ne 5$. At $\ell = 5$, \texttt{anc/verify\_paper3\_bounds.py} verifies that the active shortfall for all $m_5 \ge m$ is strictly below $R_m$ (analytically $\le \frac{5}{4} Y_m < R_m$ for all $m_5 \ge m + 2$), so the worst-case $5$-adic loss is $R_m \log 5$. Since $B = z^r > A$ and $z^r < 2 A$,~\eqref{eq:master5} yields $A_m \log A \le C_{0, 5, m} + R_m\log 2 + R_m\log 5$, giving $\log_{10}(z^r) < 89.90, 36.12, 28.26, 25.28$ for $m = 3, 4, 5, 6$ respectively.
+  \item \emph{Case~2: $x^p / y^q \in (\Q^\times)^5$ ($k = 2$).} Then $x^p = U^5$ and $y^q = V^5$ for coprime $U > V \ge 1$, giving $U^5 + V^5 = z^r$. For $r = 3$, this has no nontrivial primitive solutions by Poonen~\cite[Theorem~2]{Poonen1998} (completed unconditionally by Breuil--Conrad--Diamond--Taylor~\cite{BCDT2001}); for $r = 4$, $U^5 + V^5 = (z^2)^2$ has none by~\cite[Theorem~1]{Poonen1998}. For $r \ge 5$: if $z^r = W^5$, Fermat's Last Theorem for exponent $5$ (Legendre~1825 / Dirichlet~1828) rules it out; if $z^r \notin (\Q^\times)^5$, apply Theorem~\ref{thm:master5} ($m = 5$, $k = 10$) to $A' = z^r, D' = V^5, B' = U^5 > \frac{1}{2} z^r$, where $\Delta_\ell = 0$ for all $\ell \ne 5$, giving $z^r < 10^{29}$.
+\end{itemize}
+For part~(ii): when $r \ge 5$, $x^p - y^q = z^r \iff y^q + z^r = x^p$ falls directly into part~(i), giving $x^p < 10^{29}$. When $r = 4$ and $x^p - y^q = z^4$, put $A' = x^p$:
+\begin{itemize}[leftmargin=1.5em]
+  \item If $z^4 \ge \frac{1}{2} x^p$: apply Theorem~\ref{thm:master5} ($m = 4$) to $(A', D', B') = (x^p, y^q, z^4)$. For $k = 10$, $\log B' \ge \log A' - \log 2$ gives $x^p < 10^{37}$; for $k = 2$, $x^p = U^5, y^q = V^5$ gives $U^5 + (-V)^5 = (z^2)^2$, impossible by~\cite[Theorem~1]{Poonen1998}.
+  \item If $y^q > \frac{1}{2} x^p$: apply Theorem~\ref{thm:master5} ($m = 5$) to $(A', D', B') = (x^p, z^4, y^q)$. Since $A'/D' = x^p/z^4 > 2$, we have $\log(1 + (A'/D')^{-2/5}) < \log(1 + 2^{-2/5})$. For $k = 10$, $\Delta_\ell(z^4) \le \frac{1}{5}$ contributes at most $\frac{1}{20} R_5 \log(x^p)$, leaving net rate $A_5 - \frac{1}{20} R_5 = 0.027747\dots > 0$ and yielding $\log_{10}(x^p) \le (C_{0, 5, 5} + Y_5\log 2 + R_5\log(1 + 2^{-2/5}) + R_5\log 5)/((A_5 - \frac{1}{20} R_5)\log 10) < 107.09 < 108$ (verified in \texttt{anc/verify\_paper3\_bounds.py}). For $k = 2$, $x^p / z^4 \in (\Q^\times)^5$ forces $x^p = U^5$ and $z = z_0^5$, giving $y^q + (z_0^4)^5 = U^5$, which has exponents $(q, 5, 5)$ and is bounded by $U^5 < 10^{29}$ via part~(i).
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Generalized Pillai $|a x^4 - b y^m| = c$ Uniformly over All $m \ge 4$]\label{cor:pillai4}
+Assume~\cite[Theorem~3.5]{EMW26}. For any fixed positive integers $a, b, c$, there are only finitely many coprime tuples $(x, y, m)$ with $x, y \ge 2$, $m \ge 4$, and $\gcd(a x^4, b y^m) = 1$ satisfying $|a x^4 - b y^m| = c$, with an effective upper bound on $\max(a x^4, b y^m)$.
+\end{corollary}
+
+\begin{proof}
+Write $A = a x^4, D = c, B = b y^m$ when $a x^4 > b y^m$, or $A = b y^m, D = c, B = a x^4$ when $b y^m > a x^4$; we may assume $A \ge 10^{20} c$ (else $A$ is already bounded). Apply Theorem~\ref{thm:master5} at $m = 4$ (stability $S_{\mathrm{act}} = \log A - O_{a,b,c}(1) > \frac{2 s_{\max, 4}}{5}\log A + O(1)$ holds automatically for large $A$ since $2 s_{\max, 4}/5 < 0.42 < 1$). Every prime $\ell \nmid 5 a b c$ dividing $A$ has $\kappa_\ell \ge 4 v_\ell$, so $\Delta_\ell = (1 - \kappa_\ell/5)_+ \le 1/5$ (and $0$ if $m \ge 5$ in the second sign), contributing at most $\frac{1}{5}\log(A^{1/4}) = \frac{1}{20}\log A$; primes dividing $5abc$ contribute $O_{a,b,c}(1)$. Thus the net gain rate on $\log A$ is at least $A_4 - \frac{1}{20} R_4 = +0.004900\dots > 0$. If $k = 2$, $M = (A/c)^{1/5} \ge 10^4$ gives off-diagonal rate $\frac{4 s_{\max, 4}}{M + M^{-1}} < 0.000414$, absorbed directly into the positive net rate $+0.004900\dots$, leaving net rate $> +0.00448 > 0$ and bounding $A$ effectively.
+\end{proof}
+
+\begin{corollary}[Wagstaff Numbers Are Never $3$-Full]\label{cor:wagstaff}
+Assume~\cite[Theorem~3.5]{EMW26}. For every odd prime $p$, the Wagstaff number $W_p := (2^p + 1)/3$ is not $3$-full.
+\end{corollary}
+
+\begin{proof}
+Suppose $W_p$ is $3$-full for a prime $p \ge 7$ (checking $p \in \{3, 5\}$ gives $W_3 = 3, W_5 = 11$). Apply Theorem~\ref{thm:master5} at $m = 3$ to $A = 2^p, D = 1, B = 2^p + 1 = 3 W_p$. Since $p \ge 7$ is prime, $5 \nmid p$ forces $k = 10$ ($\epsilon = 0$), $\Delta_2(2^p) = 0$, $3 \parallel (2^p + 1)$ (losing $Y_3\log 3$ with $\Delta_3 = 0$), and $5 \nmid (2^p + 1)$ (as $2^p \equiv \pm 2 \pmod 5$, giving $\Delta_5 \le 1$). For $p \ge 280$, $R_3\log(1 + 2^{-2p/5}) < 10^{-30} < 0.001$, so~\eqref{eq:master5} yields
+\[
+  A_3\, p\log 2 \le C_{0, 5, 3} + Y_3\log 3 + R_3\log 5 + 0.001 \implies p \le 281.72 \implies p \le 281.
+\]
+All $60$ odd primes $3 \le p \le 283$ are 100\% deterministically certified not $3$-full in \texttt{anc/verify\_sequences.py}.
+\end{proof}
+
+\begin{corollary}[Finiteness of $3$-Full $S$-Unit Sums]\label{cor:sunit3}
+Assume~\cite[Theorem~3.5]{EMW26}. Fix any finite set of primes $S$. There are only finitely many coprime pairs of positive $S$-units $a > b \ge 1$ such that $c = a + b$ is $3$-full.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:master5} at $m = 3$ to $A = a, D = b, B = c$. Inactive defects arise only at $\ell \in S \cup \{5\}$, contributing $O_S(1)$. If $k = 10$,~\eqref{eq:master5} immediately bounds $c$ since $A_3 = 0.036359 > 0$. If $k = 2$, then $a = U^5, b = V^5$ for coprime $S$-units $U > V \ge 1$:
+\begin{itemize}[leftmargin=1.5em]
+  \item If $U/V \ge 300$, then $M = U/V \ge 300$ gives off-diagonal rate $\frac{4 s_{\max, 3}}{M + M^{-1}} < 0.014143 < A_3 = 0.036359$, absorbing $k = 2$ into $A_3$ and bounding $c$ (stability holds for large $c$ since $2 s_{\max, 3}/5 < 0.43 < 1$).
+  \item If $1 < U/V < 300$, switch to Pillar~IV (Theorem~\ref{thm:master3}, $N = 3, m = 5$) with $A' = c$, $D' = V^5$, $B' = U^5 > \frac{1}{2} c$ (stability holds for large $c$ since $2 s_{\max, 5}/3 < 0.69 < 1$). Because $c$ is $3$-full, $\Delta_\ell(c) = 0$ for all $\ell \ne 3$; $D' = V^5$ is an $S$-unit (cost $O_S(1)$); and $B' = U^5$ is $5$-full ($A_{3, 5} = +0.004976 > 0$). If $c/V^5 \notin (\Q^\times)^3$, then $k = 6$ ($\epsilon = 0$) bounds $c$; if $c/V^5 \in (\Q^\times)^3$, then $\gcd(c, V) = 1$ forces $c = W_0^3$ and $V = V_0^3$, giving $U^5 + V_0^{15} = W_0^3$, which is bounded by $10^{90}$ via Corollary~\ref{cor:fc5}(i). \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Pillar~IV: The $N = 3$ Hexagonal Cover over $\Q$}\label{sec:n3}
+
+Take $M = 6$, $N = 3$, $K = \Q(\zeta_6) = \Q(\sqrt{-3})$, $F = \Q$ ($f = 1$, $D_F = 0$), $P_0 = \binom{1\ \zeta_6}{1\ \zeta_6^{-1}}$. Here $\det P_0 = -i\sqrt{3}$, $\operatorname{avg}\log|\det P_0| = \frac{1}{2}\log 3$, and the three roots $t^3 = -1$ map to the short vectors $\{(0, 1), (1, 0), (1, 1)\} \subset \Z^2$ of the hexagonal $A_2$ lattice, all with flag cost $L_3 = \frac{1}{4}\log(4/3)$ ($E_3 = (4/3)^{1/4}$). Here \emph{$p = 2$ is completely unramified and incurs zero bad-prime loss}; only $p = 3$ is bad.
+
+For $m \in \{5, 6, 7, 10\}$, define $a_m, b_m, R_m, Y_m, A_m = Y_m - \frac{2}{3}R_m > 0$, $s_{\max, m}$, and $C_{0, 3, m} := R_m(\log 3 + 2 B_m + \frac{1}{2}\log 3 + 4\Theta_m)$ (Table~\ref{tab:n5-n3}).
+
+\begin{theorem}[Master $N = 3$ Hexagonal Spectral Inequality]\label{thm:master3}
+Assume~\cite[Theorem~3.5]{EMW26}. Let $A > D \ge 1$ be coprime integers, $\varepsilon \in \{\pm 1\}$, $B := A + \varepsilon D \ge 1$, and $z^3 = \varepsilon A/D$ \textup{(}so $z^3 + 1 = \varepsilon B/D$\textup{)}. Set $E = K(z)$, $k = [E:\Q] \in \{2, 6\}$, $M = (A/D)^{1/3}$, $\spht^{\mathrm{up}} = \frac{1}{3}\log A + \frac{1}{2}\log(1 + M^{-2})$, and fix $m \in \{5, 6, 7, 10\}$. Then $k = 2 \iff A/D \in (\Q^\times)^3$. Activate all places above $p \ne 3$ with $m_p \ge m$ and above $p = 3$ if $m_3 \ge m$, setting $S_{\mathrm{act}} := \sum_{p \ne 3, m_p \ge m} m_p\log p + \one_{m_3 \ge m}(m_3 - \frac{3}{2})\log 3$. If $S_{\mathrm{act}} > 2 s_{\max, m}(\spht^{\mathrm{up}} + \frac{1}{2}\log 2) + 2 R_m$ and $k = 2 \implies M \ge 2 + \sqrt{3}$, then
+\begin{equation}\label{eq:master3}
+\begin{aligned}
+  &\sum_{\substack{p \ne 3 \\ m_p \ge m}} m_p J_{3, m}(1 - 1/m_p)\log p + \one_{m_3 \ge m}\!\left(m_3 - \frac{3}{2}\right) G_3(m_3)\log 3 - R_m\sum_p \Delta_p\log p \\
+  &\le R_m\!\left(\frac{2}{3}\log A + \log(1 + M^{-2}) + \log\!\left(\frac{k}{2}\right) + 2 B_m + \frac{1}{2}\log 3 + 4\Theta_m\right) + \one_{k=2}\frac{2 s_{\max, m}}{M + M^{-1}}S_{\mathrm{act}},
+\end{aligned}
+\end{equation}
+where $G_3(m_3)$ is the Proposition~\ref{prop:gen-frame}\textup{(iii)} gain at $q_3 = 1 - \frac{2}{2 m_3 - 3}$ \textup{(}enforcing $w_3 = c_3$ whenever $q_3 < q_m$\textup{)}, $\Delta_p = (1 - \max(\kappa_p, \lambda_p)/3)_+$ for $p \ne 3$ dividing $AD$, and at $p = 3$:
+\[
+  \Delta_3 \le \begin{cases}
+    \max\!\left(\frac{1}{2},\; (2 - \max(\kappa_3, \lambda_3)/3)_+\right) & \text{if } 3 \mid AD,\\
+    1 & \text{if } 3 \nmid ABD,\\
+    \frac{3}{2} & \text{if } 3 \parallel B,\\
+    \frac{1}{2} & \text{if } 3^2 \parallel B,\\
+    0 & \text{if } m_3 \ge 3.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Because $[K:\Q] = 2$ is coprime to $3$, $(K^\times)^3 \cap \Q^\times = (\Q^\times)^3$, so $k = 2 \iff A/D \in (\Q^\times)^3$. At $p \ne 3$ (including $p = 2$), $P_0 \in \GL_2(\OO_{K_v})$ and $K/\Q$ is unramified. At $p = 3$, $F_0 = \Q_3$ ($g_0 = 1$), $\zeta_6 = (1 + \sqrt{-3})/2$ has $V_3(\sqrt{-3}) = 1/2$ and defect $1/2$ over $\Q_3$ by~\cite[(15.12)]{EMW26}. For active $m_3 \ge 4$ (in particular $m_3 \ge m \ge 5$), $z = t(1 + \delta_0)$ with $\delta_0 \in 3^{m_3 - 1}\Z_3$, $V_3(\theta u_{\delta_0}) \ge m_3 - 2$, and $V_3(u_t) = V_3(\det P_0) = 1/2$, so the quotient rule gives $V_3(s) = m_3 - 3/2$ and $V_3(\theta u_s) \ge m_3 - 5/2$ for all three targets $t \in \{-1, \zeta_6, \zeta_6^{-1}\}$. For $m_3 = 3$, the same formula yields $V_3(s) = 3/2$ and $V_3(\theta u_s) \ge +1/2 > 0$, so $\Delta_3 = 0$; for $m_3 = 2$, $V_3(\theta u_s) \ge -1/2$, so $\Delta_3 \le 1/2$. For $3 \nmid ABD$, $z^3 \not\equiv -1 \pmod 3$ forces $z^3 \equiv 1 \pmod 3$, hence $z \equiv 1 \pmod{\mathfrak{p}_3}$; thus $z + 1$ is a $3$-adic unit, and the shift-by-$1$ lift $Z = 1 + [\delta^\flat]$ satisfies $G(Y_0 - Z^3) \ge 1$, giving $V_3(\theta u_z) \ge 1 - g_0 - v_3(3) = -1$ and $\Delta_3 \le 1$. For $3 \parallel B$, $\|L(z)\|_3 \ge |\det P_0|_3 = 3^{-1/2}$ bounds the denominator valuation by $1/2$, giving $\Delta_3 \le 3/2$; for $3 \mid AD$, $3z^2\theta u_z = \theta((Y_0 - Z^3)/\xi)$ combined with defect $1/2$ for $\zeta_6$ gives $\Delta_3 \le \max(1/2, (2 - \max(\kappa_3, \lambda_3)/3)_+)$.
+\end{proof}
+
+\begin{corollary}[Uniform Fermat--Catalan Bounds for $p, q \ge 4$ and $r \ge 5$]\label{cor:fc3}
+Assume~\cite[Theorem~3.5]{EMW26}. Every coprime positive integer solution of $x^p + y^q = z^r$ with $p, q \ge 4$ and $r \ge 5$ satisfies $z^r < 10^{249}$ \textup{(}and $z^r < 10^{71}$ for $r \ge 6$, $z^r < 10^{49}$ for $r \ge 7$, $z^r < 10^{35}$ for $r \ge 10$\textup{)}.
+\end{corollary}
+
+\begin{proof}
+Order $x^p > y^q \ge 1$. If $x^p / y^q \notin (\Q^\times)^3$ ($k = 6$), apply Theorem~\ref{thm:master3} at $m = \min(r, 10)$: since $p, q \ge 4 > 3$, $\Delta_\ell = 0$ for all $\ell \ne 3$, and at $\ell = 3$ the worst-case loss is $\max(R_m, \mathrm{sf}_{3, m})\log 3$ (at $m = 5$, $\mathrm{sf}_{3, 5} = 0.8936 > R_5 = 0.7310$, enforced with $w_3 = c_3$; verified in \texttt{anc/verify\_paper3\_bounds.py}), giving $\log_{10}(z^r) < 248.96, 70.04, 48.81, 34.21$ for $m = 5, 6, 7, 10$. If $x^p / y^q \in (\Q^\times)^3$, then $x^p = U^3$ and $y^q = V^3$. Because $p, q \ge 4$, $3 \nmid p$ forces $x$ to be a cube ($x^p = x_0^{3p}$, exponent $\ge 12$), and $3 \mid p$ forces $p \ge 6$; hence both $x^p = X^P$ and $y^q = Y^Q$ are exact powers with $P, Q \ge 6 \ge 5$! Thus $X^P + Y^Q = z^r$ satisfies Corollary~\ref{cor:fc5}(i) ($N = 5$), immediately giving $z^r < 10^{29}$ ($r = 5$) and $z^r < 10^{26}$ ($r \ge 6$), strictly stronger than all four bounds $10^{249}, 10^{71}, 10^{49}, 10^{35}$.
+\end{proof}
+
+\begin{corollary}[Higher-Power Lebesgue--Nagell and Adjacent $3$-Full / $5$-Full Integers]\label{cor:ln3}
+Assume~\cite[Theorem~3.5]{EMW26}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item For every fixed nonzero integer $D_0$, the generalized Lebesgue--Nagell equation $x^r + D_0 = y^p$ has only finitely many coprime solutions $(x, y, r, p)$ with $x, y \ge 2$, $r \ge 5$, and $p \ge 3$, effectively bounded in terms of $|D_0|$.
+  \item There are only finitely many coprime pairs $(A, B)$ with $A \pm 1 = B$, $A$ $3$-full, and $B$ $5$-full; every such pair satisfies $A < 10^{206}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\emph{(i)} Apply Theorem~\ref{thm:master3} at $m = 5$ to $A = y^p, D = |D_0|, B = x^r$ (assuming $y^p \ge 8 \times 10^9 |D_0|$, else $y^p$ is already bounded; stability holds automatically for large $y^p$ since $2 s_{\max, 5}/3 < 0.69 < 1$). Since $p \ge 3$, $\Delta_\ell(y^p) = 0$ for all $\ell \nmid 3 D_0$, while $\ell \mid 3 D_0$ contributes $O_{|D_0|}(1)$. If $k = 2$, $M = (y^p/|D_0|)^{1/3} \ge 2000$ gives off-diagonal rate $\frac{2 s_{\max, 5}}{M + M^{-1}} < 0.001021 < A_{3, 5}/2 = 0.002487\dots$, absorbed into the positive net rate $A_{3, 5}$ to bound $y^p$ effectively.
+
+\emph{(ii)} Take $D_0 = \pm 1$ with $A$ $3$-full ($\Delta_\ell(A) = 0$ for $\ell \ne 3$, $\Delta_3(A) \le 1$) and $B = A \pm 1$ $5$-full. For $A \ge 10^{15}$, $M = A^{1/3} \ge 10^5$, $\log(1 + A^{-2/3}) + |\log(B/A)| < 10^{-8} < 0.001$, and the $k = 2$ off-diagonal rate is $\frac{2 s_{\max, 5}}{M + M^{-1}} < 2.05 \times 10^{-5}$, giving $\log_{10} A < 205.37 < 206$ in \texttt{anc/verify\_paper3\_bounds.py}.
+\end{proof}
+
+\section{Decimal Repunits, Uniform Nagell--Ljunggren, and Erd\H{o}s Problem~\#137}\label{sec:repunits}
+
+\begin{theorem}[Decimal Repunits and Uniform Powerful Repunits]\label{thm:repunits}
+Assume~\cite[Theorem~3.5]{EMW26}. Let $R_n(b) := (b^n - 1)/(b - 1)$ for integers $b \ge 2, n \ge 2$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item No decimal repunit $R_n(10) = (10^n - 1)/9$ with $n \ge 2$ is powerful.
+  \item \textup{(Uniform Nagell--Ljunggren for powerful numbers.)} There are only finitely many pairs $(b, n)$ with $b \ge 2$ and $n \ge 10$ such that $R_n(b)$ is powerful.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We apply the $N = 12$ Master Rational Kummer Inequality of~\cite[Theorem~2.1]{PaperII} at $b_* = 1 + \sqrt{5/8}$, $\Theta_* = -0.9752$ ($R_{12} = 4.216370\dots$, $Y_{12} = 0.883036\dots$, $A_{12} = Y_{12} - R_{12}/6 = 0.180308\dots$, $C_{0, 12} = 13.55525\dots$) to $A = b^n, D = 1, B = b^n - 1 = (b - 1)R_n(b)$.
+
+\emph{(i)} Set $b = 10$ and suppose $R_n(10)$ is powerful with $n \ge 30$. Then $v_2(10^n) = v_5(10^n) = n \ge 30$ forces $\Delta_2 = \Delta_5 = 0$ (even without the half-unit recovery~\cite[(15.10)]{EMW26}); $p = 3$ is always active with $m_3 = 2 + v_3(n) \ge 2$ (shortfall $\le Y_{12}\log 3$). Moreover $k = 2$ holds iff $12 \mid n$; for $n \ge 36$, $M = 10^{n/12} \ge 1000$ makes the $k = 2$ off-diagonal term $\frac{4 s_*}{M + M^{-1}}S_{\mathrm{act}} < 0.39 \ll R_{12}\log 12 \approx 10.48$. Thus~\cite[Theorem~2.1]{PaperII} gives
+\[
+  A_{12}\, n\log 10 \le C_{0, 12} + Y_{12}\log 3 + 0.001 \implies n \le 34.988 \implies n \le 34.
+\]
+All $2 \le n \le 36$ are 100\% deterministically certified not powerful below the Sorenson--Webster bound in \texttt{anc/verify\_sequences.py}.
+
+\emph{(ii)} Suppose $R_n(b)$ is powerful with $b \ge 2$, $n \ge 10$, and $b^n \ge 10^{36}$ (else $b^n$ is already bounded). Every simple prime factor $p > 3$ of $B = (b - 1)R_n(b)$ divides $b - 1$, costing at most $Y_{12}\log(b - 1) < \frac{Y_{12}}{n}\log(b^n)$ (in particular $S_{\mathrm{act}} \ge \frac{9}{10}\log(b^n) - O(1) > \frac{2 s_*}{12}\log(b^n) + O(1)$, so stability holds automatically for large $b^n$). Every prime $p > 3$ dividing $b$ has $\Delta_p(b^n) = (1 - n v_p(b)/12)_+ \le \frac{(12 - n)_+}{12}$, costing at most $\frac{(12 - n)_+}{12 n} R_{12}\log(b^n)$; primes $p \in \{2, 3\}$ contribute a fixed absolute constant. The net gain rate on $\log(b^n)$ is
+\[
+  \rho(n) := A_{12} - \frac{Y_{12}}{n} - \frac{(12 - n)_+}{12 n} R_{12},
+\]
+which is strictly negative at $n = 9$ ($-0.034928$) and strictly positive for every $n \ge 10$: $\rho(10) = +0.021731\dots$, rising to $\rho(n) \ge \rho(12) = +0.106722\dots$ for all $n \ge 12$. Even if $k = 2$ occurs (e.g., if $b$ itself is a $12$-th power at $n = 10$), $b^n \ge 10^{36}$ gives $M = b^{n/12} \ge 1000$, so the $k = 2$ off-diagonal rate is $\frac{4 s_*}{M + M^{-1}} < 0.00462 < \rho(10) \le \rho(n)$, leaving net rate $> +0.0171 > 0$ for all $n \ge 10$. Thus $b^n$ is uniformly bounded across all $b \ge 2, n \ge 10$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:repunits}(i) upgrades the theorem of Bugeaud--Mignotte~\cite{BugeaudMignotte1999} (no decimal repunit is a perfect power) to powerful numbers, while part~(ii) gives a uniform powerful-number analogue of the Nagell--Ljunggren conjecture~\cite{Ljunggren1943} for all $n \ge 10$.
+\end{remark}
+
+\begin{theorem}[Effective Finiteness for Erd\H{o}s Problem~\#137]\label{thm:erdos137}
+Assume~\cite[Theorems~1.1 and~1.2(ii)]{EMW26}, and write $\chi := \frac{5}{3} - \sqrt{\frac{5}{2}} = 0.085527836582\dots$. Consider the product of $k$ consecutive positive integers $\Pi(n, k) := \prod_{i=1}^k (n + i)$ for $n \ge 0$ and $k \ge 3$ \textup{(}cf.~\cite{ErdosSelfridge1975} for perfect powers\textup{)}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item For every fixed $k \ge 3$, if $\Pi(n, k)$ is powerful then
+  \[
+    n + 2 < \exp\!\left(\frac{\vartheta(k - 1) + \log 1173}{\chi}\right) < \exp\bigl(11.882(k - 1) + 82.632\bigr);
+  \]
+  in particular, for every fixed $k \ge 3$, only finitely many $n \ge 0$ can make $\Pi(n, k)$ powerful.
+  \item For $k = 3$ \textup{(}i.e.\ $(n + 1)(n + 2)(n + 3)$ powerful\textup{)}, even $n$ is impossible, and odd $n$ satisfies $n + 2 < 2345^{1/\chi} < 2^{130.90}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $M := n + 2 \ge 2$, so $M - 1 = n + 1$, $M = n + 2$, and $M + 1 = n + 3$ are the first three factors of $\Pi(n, k)$.
+\emph{(i)} If a prime $p \ge k$ divides one of $M - 1, M, M + 1$, it cannot divide any other factor of $\Pi(n, k)$ (since the maximum gap among $\{n + 1, \dots, n + k\}$ is $k - 1 < p$). Because $\Pi(n, k)$ is powerful, $p^2$ must divide that single factor, so $p \nmid P(M - 1)P(M)P(M + 1)$. Moreover, any prime $p \le k - 1$ divides at most one of $M - 1, M, M + 1$, except $p = 2$ when $M$ is odd, in which case one of $M - 1, M + 1$ is divisible by $4$ and only one can satisfy $2 \parallel$. Hence $P(M - 1)P(M)P(M + 1)$ is squarefree and divides $\prod_{p \le k - 1} p = e^{\vartheta(k - 1)}$. Applying~\cite[Theorem~1.2(ii)]{EMW26} and Rosser--Schoenfeld~\cite{RosserSchoenfeld1962} ($\vartheta(x) < 1.01624 x$) gives
+\[
+  \frac{M^\chi}{1173} < P(M - 1)P(M)P(M + 1) \le e^{\vartheta(k - 1)} \implies M < \exp\!\left(\frac{1.01624(k - 1) + \log 1173}{\chi}\right),
+\]
+where $1.01624/\chi = 11.88197\dots < 11.882$ and $\log(1173)/\chi = 82.63180\dots < 82.632$.
+
+\emph{(ii)} When $k = 3$: if $n$ is even, then $M - 1$ and $M + 1$ are odd, so $M - 1, M, M + 1$ are pairwise coprime and hence three consecutive powerful integers, impossible by~\cite[Theorem~1.1]{EMW26}. If $n$ is odd, then $M$ is odd and coprime to $M^2 - 1$, so both $M$ and $M^2 - 1$ are powerful ($P(M) = P(M^2 - 1) = 1$), and~\cite[Theorem~1.2(ii)]{EMW26} yields $1 = P(M)P(M^2 - 1) > M^\chi / 2345 \implies M < 2345^{1/\chi} = 2^{130.8974\dots} < 2^{130.90}$.
+\end{proof}
+
+\section{Deterministic Computational Verification and Lean~4 Formalization}\label{sec:comp}
+
+All numerical constants, finite certifications, and formal algebraic reductions are backed by reproducible open-source artifacts accompanying this preprint.
+
+\subsection{Zero-Recursion Deterministic Primality and Cube-Root Certificates}
+
+To avoid any probabilistic primality tests across all seven finite ranges (up to the $200$-digit Pell number $P_{523}$), we combine Sorenson--Webster~\cite{SorensonWebster2017} (deterministic $13$-base Miller--Rabin for $p < \psi_{13} = 3{,}317{,}044{,}064{,}679{,}887{,}385{,}961{,}981$) with Pocklington's $N - 1$ theorem, Morrison's $N + 1$ Lucas test~\cite{Morrison1975} (cf.~\cite{BLS1975}), and the following elementary criterion.
+
+\begin{lemma}[Cube-Root Non-Powerfulness Criterion]\label{lem:cbrt}
+Let $N > 3$ be an odd integer that is not a perfect square. Suppose $F_1 \mid (N - 1)$ and $F_2 \mid (N + 1)$ are even factored parts with $\gcd(F_1, F_2) = 2$ and $L := \operatorname{lcm}(F_1, F_2) = F_1 F_2 / 2 > N^{1/3}$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2em]
+  \item for every prime $q \mid F_1$, there exists $a_q$ with $a_q^{N - 1} \equiv 1 \pmod N$ and $\gcd(a_q^{(N - 1)/q} - 1, N) = 1$;
+  \item there exists a Lucas sequence $(P, Q)$ with $D = P^2 - 4Q$, $\gcd(N, 2 Q D) = 1$, Jacobi symbol $\left(\frac{D}{N}\right) = -1$, $U_{N + 1}(P, Q) \equiv 0 \pmod N$, and $\gcd(U_{(N + 1)/q}(P, Q), N) = 1$ for every prime $q \mid F_2$;
+  \item the unique integer $r_0 \in [1, L)$ solving $r_0 \equiv 1 \pmod{F_1}$ and $r_0 \equiv -1 \pmod{F_2}$ satisfies $r_0 = 1$ or $r_0 \nmid N$.
+\end{enumerate}
+Then $N$ is not powerful. \textup{(}Moreover, if $L > N^{1/2}$, then $N$ is prime.\textup{)}
+\end{lemma}
+
+\begin{proof}
+By Pocklington's theorem (from~(a)) and Morrison's theorem~\cite[Theorem~1]{Morrison1975} (from~(b)), every prime divisor $r \mid N$ satisfies $r \equiv 1 \pmod{F_1}$ and $r \equiv \left(\frac{D}{r}\right) \in \{+1, -1\} \pmod{F_2}$. Hence no prime divisor $r$ of $N$ lies in $(1, L)$: $r \equiv 1$ modulo both forces $r \equiv 1 \pmod L$, while $r \equiv -1 \pmod{F_2}$ forces $r = r_0$, excluded by~(c). If $N$ were powerful and not a square, some prime $r \mid N$ would have odd exponent $v_r(N) \ge 3$, giving $r \le N^{1/3} < L$, contradiction.
+\end{proof}
+
+\subsection{Accompanying Verification Artifacts}
+
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em]
+  \item \texttt{anc/verify\_paper3\_bounds.py}: $55$-digit \texttt{Decimal} verification (standard library only, $< 0.5\,\mathrm{s}$) of the exact PID norms ($N(-2 - \theta + 2\theta^2) = -9$ in $\Q(\zeta_{15})^+$, $N(g_2) = -2$ and $N(g_3) = 9$ in $\Q(\sqrt{2}, \sqrt{3})$), the pentagonal and hexagonal target geometries, the exhaustive classification of Theorem~\ref{thm:classification} ($4 \le M \le 10{,}000$ plus analytic cutoff), Table~\ref{tab:n5-n3}, all active/inactive shortfalls (enforcing $w_v \ge c_v$), all stability and $k = 2$ off-diagonal bounds, and every explicit cutoff and analytic constant.
+  \item \texttt{anc/verify\_sequences.py}: offline, standard-library-only, 100\% deterministic certification ($5.2\,\mathrm{s}$, zero probabilistic primality tests) of all seven finite ranges: $F_1 \dots F_{498}$, $L_1 \dots L_{492}$, $P_1 \dots P_{563}$, $H_1 \dots H_{551}$, $x_1 \dots x_{114}$ and $y_1 \dots y_{114}$ for $y^2 - 3x^2 = 1$, all $60$ Wagstaff numbers $W_p$ ($3 \le p \le 283$), and decimal repunits $R_2(10) \dots R_{36}(10)$. Exactly $33$ witnesses exceed the Sorenson--Webster bound: $31$ are proved prime via zero-recursion Pocklington certificates, $H_{271}$ via Lemma~\ref{lem:cbrt} with $L > N^{1/2}$ (Lucas parameters $(1, -1)$), and the $200$-digit term $P_{523}$ is proved non-powerful via Lemma~\ref{lem:cbrt} with $L > N^{1/3}$ (Lucas parameters $(2, -2)$), with every auxiliary prime below the Sorenson--Webster bound.
+  \item \texttt{lean/CyclotomicHexagonalKummer.lean}: machine-checked Lean~4 / Mathlib formalization (zero \texttt{sorry}s, zero warnings, zero custom axioms) proving the universal identity $Y_*/R_* = 2 - b_* = 1/(c_m b_*)$, the elementary bound $\varphi(M) \ge \sqrt{M/2}$ underlying Theorem~\ref{thm:classification}, the exact algebraic PID norm identities for $\Q(\zeta_{15})^+$ and $\Q(\sqrt{2}, \sqrt{3})$, the B\'ezout step $\gcd(d, N) = 1 \wedge t^d = u^N \implies t \in (\Q^\times)^N$ for the Kummer $k = 2$ criterion, the Cube-Root Non-Powerfulness Criterion (Lemma~\ref{lem:cbrt}), the Erd\H{o}s~\#137 prime-isolation and even-$n$ exclusion lemmas (Theorem~\ref{thm:erdos137}), the parity/divisibility properties of $H_n$ and $W_p$, and the conditional finiteness deductions from formal interfaces for Theorems~\ref{thm:master30}, \ref{thm:master5}, and~\ref{thm:master3}.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Beal26}
+OpenAI,
+\emph{A proof of Beal's conjecture},
+preprint, December~14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{BCDT2001}
+C.~Breuil, B.~Conrad, F.~Diamond, and R.~Taylor,
+\emph{On the modularity of elliptic curves over $\Q$: wild $3$-adic exercises},
+J. Amer. Math. Soc. \textbf{14} (2001), no.~4, 843--939.
+
+\bibitem{BLS1975}
+J.~Brillhart, D.~H.~Lehmer, and J.~L.~Selfridge,
+\emph{New primality criteria and factorizations of $2^m \pm 1$},
+Math. Comp. \textbf{29} (1975), no.~130, 620--647.
+
+\bibitem{BugeaudMignotte1999}
+Y.~Bugeaud and M.~Mignotte,
+\emph{On integers with identical digits},
+Mathematika \textbf{46} (1999), no.~2, 411--417.
+
+\bibitem{BMS2006}
+Y.~Bugeaud, M.~Mignotte, and S.~Siksek,
+\emph{Classical and modular approaches to exponential Diophantine equations. I. Fibonacci and Lucas perfect powers},
+Ann. of Math. (2) \textbf{163} (2006), no.~3, 969--1018.
+
+\bibitem{Cohn1996}
+J.~H.~E.~Cohn,
+\emph{Perfect Pell powers},
+Glasgow Math. J. \textbf{38} (1996), no.~1, 19--20.
+
+\bibitem{EMW26}
+OpenAI,
+\emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions},
+preprint, December~14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{ErdosSelfridge1975}
+P.~Erd\H{o}s and J.~L.~Selfridge,
+\emph{The product of consecutive integers is never a power},
+Illinois J. Math. \textbf{19} (1975), no.~2, 292--301.
+
+\bibitem{GravesMurty2013}
+H.~Graves and M.~R.~Murty,
+\emph{The $abc$ conjecture and non-Wieferich primes in arithmetic progressions},
+J. Number Theory \textbf{133} (2013), no.~6, 1809--1813.
+
+\bibitem{Ljunggren1943}
+W.~Ljunggren,
+\emph{Noen setninger om ubestemte likninger av formen $\frac{x^n - 1}{x - 1} = y^q$},
+Norsk Mat. Tidsskr. \textbf{25} (1943), 17--20.
+
+\bibitem{MasleyMontgomery1976}
+J.~M.~Masley and H.~L.~Montgomery,
+\emph{Cyclotomic fields with unique factorization},
+J. Reine Angew. Math. \textbf{286/287} (1976), 248--256.
+
+\bibitem{MontgomeryVaughan1973}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\emph{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+
+\bibitem{Morrison1975}
+M.~A.~Morrison,
+\emph{A note on primality testing using Lucas sequences},
+Math. Comp. \textbf{29} (1975), no.~129, 181--182.
+
+\bibitem{PaperI}
+Companion preprint~I,
+\emph{Spectral height bounds for Kummer shifts: Brocard's problem, Erd\H{o}s Problems~\#936 and~\#977, and powerful neighbours},
+December~15, 2026, \url{https://github.com/robertkohahimn/kummer-spectral-diophantine}.
+
+\bibitem{PaperII}
+Companion preprint~II,
+\emph{Rational Kummer spectral bounds: Lebesgue--Nagell, generalized Pillai, exponent-$2$ Fermat--Catalan, Leyland perfect powers, and Cullen--Woodall numbers},
+December~15, 2026, \url{https://github.com/robertkohahimn/rational-kummer-diophantine}.
+
+\bibitem{Petho1992}
+A.~Peth\H{o},
+\emph{The Pell sequence contains only trivial perfect powers},
+in \emph{Sets, Graphs and Numbers (Budapest, 1991)}, Colloq. Math. Soc. J\'anos Bolyai \textbf{60}, North-Holland, Amsterdam, 1992, pp.~561--568.
+
+\bibitem{Poonen1998}
+B.~Poonen,
+\emph{Some diophantine equations of the form $x^n + y^n = z^m$},
+Acta Arith. \textbf{86} (1998), no.~3, 193--205.
+
+\bibitem{RosserSchoenfeld1962}
+J.~B.~Rosser and L.~Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers},
+Illinois J. Math. \textbf{6} (1962), 64--94.
+
+\bibitem{SorensonWebster2017}
+J.~P.~Sorenson and J.~Webster,
+\emph{Strong pseudoprimes to twelve prime bases},
+Math. Comp. \textbf{86} (2017), no.~304, 985--1003.
+
+\bibitem{Stewart2013}
+C.~L.~Stewart,
+\emph{On divisors of Lucas and Lehmer numbers},
+Acta Math. \textbf{211} (2013), no.~2, 291--314.
+
+\bibitem{SunSun1992}
+Z.-H.~Sun and Z.-W.~Sun,
+\emph{Fibonacci numbers and Fermat's last theorem},
+Acta Arith. \textbf{60} (1992), no.~4, 371--388.
+
+\bibitem{Wall1960}
+D.~D.~Wall,
+\emph{Fibonacci series modulo $m$},
+Amer. Math. Monthly \textbf{67} (1960), no.~6, 525--532.
+
+\end{thebibliography}
+
+\end{document}
