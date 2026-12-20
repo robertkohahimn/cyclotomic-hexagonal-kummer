@@ -4,7 +4,7 @@
 
 **Preprint (Paper III)**, certified 55-digit verification scripts, 100% deterministic finite sequence certificates (up to 200 digits, zero probabilistic primality tests), and Lean 4 / Mathlib formalization extending the spectral height inequality of OpenAI's December 14, 2026 preprint `[EMW26, Theorem 3.5]` across the complete atlas of cyclotomic Kummer covers.
 
-> **Assumption & Independence Status:** Every main theorem and corollary explicitly assumes OpenAI's unrefereed December 14, 2026 preprint *The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions* (`[EMW26, Theorem 3.5]`, and `[EMW26, Theorems 1.1 & 1.2(ii)]` for Erdős #137), together with classical published theorems. **Zero reliance on `[Beal26]`.**
+> **Assumption & Independence Status:** Every main theorem and corollary in Sections 2–6 and Theorem 7.1 explicitly assumes OpenAI's unrefereed December 14, 2026 preprint *The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions* (`[EMW26, Theorem 3.5]`, together with its auxiliary `[EMW26, Lemma 2.7 and Lemmas 15.8–15.12]`), whereas Theorem 7.3 (Erdős #137) is a separate elementary deduction directly assuming `[EMW26, Theorems 1.1 & 1.2(ii)]` (incorporating the Chebyshev/$N=12$ cover and finite-range verification of `[EMW26]`). **Zero reliance on `[Beal26]`.**
 
 ---
 
@@ -40,9 +40,9 @@ At $`m = 2`$ (powerful targets), **only** $`M = N \in \{12, 24, 30, 42\}`$ achie
 - **Powerful solutions of $`y^2 - 3x^2 = 1`$ (Theorem 4.2(iv)):** $`x_n`$ is powerful **iff** $`n \in \{1, 2\}`$, and $`y_n`$ is never powerful (cutoff $`n \le 110`$).
 
 ### Pillar III — $`N = 5`$ Pentagonal Cover over $`\mathbb{Q}(\sqrt{5})`$
-- **Uniform Fermat–Catalan bounds (Corollary 5.2):** For coprime $`x, y, z \ge 1`$, $`p, q \ge 5`$, $`r \ge 3`$, every solution of $`x^p + y^q = z^r`$ satisfies $`z^r < 10^{90}`$ ($`< 10^{37}`$ for $`r \ge 4`$, $`< 10^{29}`$ for $`r \ge 5`$, $`< 10^{26}`$ for $`r \ge 6`$); for $`x^p - y^q = z^r`$, $`\max(x^p, y^q, z^4) < 10^{108}`$ ($`r = 4`$) and $`< 10^{29}`$ ($`r \ge 5`$).
+- **Uniform Fermat–Catalan bounds (Corollary 5.2):** For coprime $`x, y, z \ge 1`$, $`p, q \ge 5`$, $`r \ge 3`$, every solution of $`x^p + y^q = z^r`$ satisfies $`z^r < 10^{74}`$ ($`< 10^{30}`$ for $`r \ge 4`$, $`< 10^{25}`$ for $`r \ge 5`$); for $`x^p - y^q = z^r`$, $`\max(x^p, y^q, z^4) < 10^{96}`$ ($`r = 4`$) and $`< 10^{25}`$ ($`r \ge 5`$).
 - **Generalized Pillai $`\lvert a x^4 - b y^m \rvert = c`$ (Corollary 5.3):** Uniform effective finiteness over all $`m \ge 4`$.
-- **Wagstaff numbers (Corollary 5.4):** No Wagstaff number $`W_p = (2^p + 1)/3`$ ($`p`$ odd prime) is ever $`3`$-full (cutoff $`p \le 281`$).
+- **Wagstaff numbers (Corollary 5.4):** No Wagstaff number $`W_p = (2^p + 1)/3`$ ($`p`$ odd prime) is ever $`3`$-full (cutoff $`p \le 226`$, certified up to $`p \le 283`$).
 - **$`3`$-full $`S`$-unit sums (Corollary 5.5):** Effective finiteness of coprime $`S`$-unit sums $`a + b = c`$ with $`c`$ $`3`$-full.
 
 ### Pillar IV — $`N = 3`$ Hexagonal Cover over $`\mathbb{Q}`$

@@ -227,6 +227,42 @@ for t, a in [(-1, (0, 1)), (z6, (1, 0)), (1 / z6, (1, 1))]:
     assert abs(Sv - float(L3_exact)) < 1e-12
 print(f"  N = 3 Hexagonal:  all 3 targets verified with exact f*S_v = (1/4) log(4/3) = {L3_exact:.12f}")
 
+# 1d. Verify exact dyadic content for M = 8 (all 8 targets in mu_8 over F = Q(sqrt(2)), f = 2)
+#     and verify M = 4, 8, 16 power-of-two norm law: |N(det P_0)| = 4; t^(M/2)=+1 => |N(u_t)|=4, t^(M/2)=-1 => |N(u_t)|=2.
+z8_1 = cmath.exp(2j * math.pi / 8)
+z8_3 = z8_1 ** 3
+P8_1 = [[1, z8_1], [1, 1 / z8_1]]
+P8_3 = [[1, z8_3], [1, 1 / z8_3]]
+iP8_1, iP8_3 = inv2(P8_1), inv2(P8_3)
+det8_1 = P8_1[0][0]*P8_1[1][1] - P8_1[0][1]*P8_1[1][0]
+det8_3 = P8_3[0][0]*P8_3[1][1] - P8_3[0][1]*P8_3[1][0]
+avg_log_det8 = 0.5 * (math.log(abs(det8_1)) + math.log(abs(det8_3)))
+assert abs(avg_log_det8 - 0.25 * math.log(4.0)) < 1e-12
+s2_f = math.sqrt(2.0)
+targets8 = [
+    (1,        1,        (s2_f, 1),    (-s2_f, 1),    4.0, math.sqrt(2.0)),
+    (-1,      -1,        (0, 1),       (0, 1),        4.0, math.sqrt(2.0)),
+    (z8_1**2,  z8_3**2,  (1, 0),       (1, 0),        4.0, math.sqrt(2.0)),
+    (z8_1**6,  z8_3**6,  (1, s2_f),    (1, -s2_f),    4.0, math.sqrt(2.0)),
+    (z8_1,     z8_3,     (1, s2_f-1),  (1, -s2_f-1),  2.0, 2.0),
+    (z8_1**3,  z8_3**3,  (1, -1),      (1, -1),       2.0, 2.0),
+    (z8_1**5,  z8_3**5,  (1, s2_f+1),  (1, -s2_f+1),  2.0, 2.0),
+    (z8_1**7,  z8_3**7,  (1, 1),       (1, 1),        2.0, 2.0),
+]
+for t1, t3, a1, a3, exp_Nu, exp_E in targets8:
+    L1, L3 = mv([t1, 1], P8_1), mv([t3, 1], P8_3)
+    assert abs(L1[0]*a1[1] - L1[1]*a1[0]) < 1e-12
+    assert abs(L3[0]*a3[1] - L3[1]*a3[0]) < 1e-12
+    u1 = L1[0]/a1[0] if abs(a1[0]) > 1e-9 else L1[1]/a1[1]
+    u3 = L3[0]/a3[0] if abs(a3[0]) > 1e-9 else L3[1]/a3[1]
+    assert abs((abs(u1)**2) * (abs(u3)**2) - exp_Nu) < 1e-12
+    sp1, sp3 = mv(a1, iP8_1), mv(a3, iP8_3)
+    n1 = math.sqrt(abs(sp1[0])**2 + abs(sp1[1])**2)
+    n3 = math.sqrt(abs(sp3[0])**2 + abs(sp3[1])**2)
+    fSv = 2.0 * (0.5 * avg_log_det8 + 0.5 * (math.log(n1) + math.log(n3)))
+    assert abs(math.exp(fSv) - exp_E) < 1e-12
+print("  M = 8 Dyadic content: all 8 targets verified (t^4=+1: |N(u_t)|=4, E=sqrt(2); t^4=-1: |N(u_t)|=2, E=2)")
+
 # =============================================================================
 # SECTION 2: THEOREM A (CLASSIFICATION OF OPTIMAL CYCLOTOMIC COVERS)
 # =============================================================================
@@ -288,36 +324,63 @@ def prime_power_base(n):
 # BOOM!! A 4-LINE COMPLETELY ELEMENTARY PROOF WITH ZERO ROSSER-SCHOENFELD NEEDED!!
 
 pos_m2 = []
+pos_m3_smallN = []
+pos_m5_smallN = []
 for M in range(4, 10002, 2):
     f = totient(M) // 2
     assert totient(M) >= math.sqrt(M / 2.0) - 1e-12
     pp = prime_power_base(M // 2)
-    # Test BOTH full-root N = M and, if M/2 = p^r, half-root N = M/2 (t^(M/2) = -1)!
-    # When M/2 = p^r is a prime power, |N_{K/Q}(det P_0)| = p (odd p) or 4 (p=2, M=2^k):
-    #   - On t^(M/2) = -1 (half-root N = M/2): |N(u_t)| = |N(det P_0)| => log E = (f/2) log 2 - (1/4) log |N(det P_0)|.
-    #   - On t^(M/2) = +1 (needed for full-root N = M): L(1) = (2, zeta+zeta^-1) is primitive at odd p (u_t unit),
-    #     so worst-case flag cost gets +(1/4) log |N(det P_0)| => log E_full = (f/2) log 2 + (1/4) log |N(det P_0)|!
+    # Test full-root N = M (under uniform worst-case flag constant E = max_t exp(f S_v(t)))
+    # and, if M/2 = p^r is a prime power, the half-root covers N = M/2:
+    #   - Odd prime power M/2 = p^r: |N_{K/Q}(det P_0)| = p.
+    #       t^(M/2) = -1 (N = M/2): |N(u_t)| = p => log E_- = (f/2) log 2 - (1/4) log p.
+    #       Full-root N = M: L(1) = (2, zeta+zeta^-1) is primitive at p => log E_full = (f/2) log 2 + (1/4) log p.
+    #   - Power of two M = 2^r (r >= 2): |N_{K/Q}(det P_0)| = 4, and dyadic content reverses:
+    #       t^(M/2) = +1 (N = M/2): |N(u_t)| = 4 => log E_+ = ((f - 1)/2) log 2.
+    #       t^(M/2) = -1 (N = M/2): |N(u_t)| = 2 => log E_- = (f/2) log 2.
+    #       Full-root N = M: max(E_+, E_-) => log E_full = (f/2) log 2.
     if pp is None:
         configs = [(M, (f / 2.0) * math.log(2.0))]
-    else:
-        ndet = 4.0 if pp == 2 else float(pp)
+    elif pp == 2:
         configs = [
-            (M, (f / 2.0) * math.log(2.0) + 0.25 * math.log(ndet)),
-            (M // 2, (f / 2.0) * math.log(2.0) - 0.25 * math.log(ndet)),
+            (M, (f / 2.0) * math.log(2.0)),
+            (M // 2, ((f - 1) / 2.0) * math.log(2.0)),
+            (M // 2, (f / 2.0) * math.log(2.0)),
+        ]
+    else:
+        configs = [
+            (M, (f / 2.0) * math.log(2.0) + 0.25 * math.log(float(pp))),
+            (M // 2, (f / 2.0) * math.log(2.0) - 0.25 * math.log(float(pp))),
         ]
     for N, logE in configs:
-        # Since Y/R < 3 / (4 E), if logE > log(3 N / 8) then Y/R < 2/N automatically!
-        if logE > math.log(0.375 * N) + 1.0:
+        # Since Y/R < 1 / E <= 1, if logE > log(N) + 1 then Y/R < 2/N automatically!
+        if logE > math.log(N) + 1.0:
             continue
         E = math.exp(logE)
-        c = E / 0.75
-        if c <= 1.0:
-            continue
-        yr = 1.0 - math.sqrt(1.0 - 1.0 / c)
-        ar = yr - 2.0 / N
-        if ar > 0:
-            pos_m2.append((M, N, f, E, ar / yr, ar))
+        # m = 2:
+        c2 = E / 0.75
+        if c2 > 1.0:
+            yr2 = 1.0 - math.sqrt(1.0 - 1.0 / c2)
+            ar2 = yr2 - 2.0 / N
+            if ar2 > 0:
+                pos_m2.append((M, N, f, E, ar2 / yr2, ar2))
+        # m = 3 (check uniqueness of min N = 5):
+        if N <= 5:
+            c3 = E / (8.0 / 9.0)
+            if c3 > 1.0:
+                yr3 = 1.0 - math.sqrt(1.0 - 1.0 / c3)
+                if yr3 - 2.0 / N > 0:
+                    pos_m3_smallN.append((M, N, yr3 - 2.0 / N))
+        # m = 5 (check uniqueness of min N = 3):
+        if N <= 3:
+            c5 = E / (24.0 / 25.0)
+            if c5 > 1.0:
+                yr5 = 1.0 - math.sqrt(1.0 - 1.0 / c5)
+                if yr5 - 2.0 / N > 0:
+                    pos_m5_smallN.append((M, N, yr5 - 2.0 / N))
 assert [x[:2] for x in pos_m2] == [(12, 12), (24, 24), (30, 30), (42, 42)], f"Unexpected m=2 hits: {pos_m2}"
+assert [x[:2] for x in pos_m3_smallN] == [(10, 5)], f"Unexpected m=3 N<=5 hits: {pos_m3_smallN}"
+assert [x[:2] for x in pos_m5_smallN] == [(6, 3)], f"Unexpected m=5 N<=3 hits: {pos_m5_smallN}"
 # Check analytic inequality for ALL even M >= 10000:
 # phi(M) >= sqrt(M/2) => f >= sqrt(M/8), and E >= 2^(f/2) * (M/2)^(-1/4) >= 2^(sqrt(M/8)/2) * M^(-1/4).
 # We need 3/(4E) < 2/M <=> E > (3/8) M <=> 2^(sqrt(M/8)/2) > (3/8) M^(5/4).
@@ -487,12 +550,13 @@ L23_P24 = (D(2) * Y24 + D(3) * R24) * LN2 + R24 * LN3
 L23_H24 = (D(3) * R24) * LN2 + R24 * LN3
 rhs_P24 = C0_24 + L23_P24 + D("1.5") * Y24 * LN2 + D("0.001")
 rhs_H24 = C0_24 + L23_H24 + Y24 * LN2 + D("0.001")
-# Verify error term and k=2 off-diagonal at n >= 400:
-err_24 = R24 * (D(1) + AP ** (D(-800) / D(12))).ln() + Y24 * abs((D(1) - AP ** (-800)).ln())
+# Verify error term (M = AP^(n/12) => M^(-2) = AP^(-n/6), at n=400: -400/6 = -800/12), stability, and k=2 at n >= 400:
+err_24 = R24 * (D(1) + AP ** (D(-400) / D(6))).ln() + Y24 * abs((D(1) - AP ** (-800)).ln())
 assert err_24 < D("1e-9") < D("0.001")
 M_P400 = AP ** (D(400) / D(12))
 k2_P400 = D(8) * S_STAR / (M_P400 + D(1) / M_P400) * (D(400) * AP.ln() + D(1))
 assert M_P400 > D(1000) and k2_P400 < D("0.01") < R24 * D(24).ln()
+assert D(400) * AP.ln() - D("3.5") * LN2 - LN3 > D(2) * S_STAR * (D(400) * AP.ln() / D(24) + LN2 / D(2) + D("0.001")) + R24 / D(2)
 nP_exact = rhs_P24 / (A24 * AP.ln())
 nH_exact = rhs_H24 / (A24 * AP.ln())
 assert int(nP_exact) == 563 and int(nH_exact) == 551
@@ -510,9 +574,12 @@ C0_12 = R12 * (D(12).ln() + B12 + D(12).ln() + D(4) * Th12)
 L23_12 = (D(2) * Y12 + D(2) * R12) * LN2 + R12 * LN3
 nx3 = (C0_12 + L23_12 + Y12 * (LN2 + LN3 / D(2)) + D("0.001")) / (A12 * A3.ln())
 ny3 = (C0_12 + L23_12 + Y12 * LN2 + D("0.001")) / (A12 * A3.ln())
-# Check k=2 at n >= 80: M = a3^(80/6) > 4.6e7, tiny!
+# Check error term (M = a3^(n/6) => M^(-2) = a3^(-n/3)), stability, and k=2 at n >= 80:
+err_12 = R12 * (D(1) + A3 ** (D(-80) / D(3))).ln() + Y12 * abs((D(1) - A3 ** (-160)).ln())
+assert err_12 < D("1e-9") < D("0.001")
 M_3_80 = A3 ** (D(80) / D(6))
 assert M_3_80 > D("1e7") and D(4) * S_STAR / M_3_80 * (D(80) * A3.ln()) < D("0.001") < R12 * D(12).ln()
+assert D(80) * A3.ln() - D(3) * LN2 - D("1.5") * LN3 > D(2) * S_STAR * (D(80) * A3.ln() / D(12) + LN2 / D(2) + D("0.001")) + R12
 assert int(nx3) == 110 and int(ny3) == 108
 print(f"  y^2 - 3 x^2 = 1 (N=12): x_n <= {nx3:.4f} (n <= 110), y_n <= {ny3:.4f} (n <= 108)")
 
@@ -540,43 +607,67 @@ for m in [3, 4, 5, 6]:
     assert abs(t_qm - D(1)) < D("1e-45") and abs(g_qm - Ym) < D("1e-45")
     s_max = t_1
     assert D(2) * s_max / D(5) < D("0.43")  # massive stability margin!
-    # Check p = 5 active shortfall for ALL m5 >= m (using t >= 1 enforcement!):
-    max_sf5 = D(-999)
+    assert am <= qm and (D(2) - qm) <= bm  # [q_m, 2-q_m] subset [a_m, b_m]
+    # Check p = 5 active shortfall for ALL m5 >= m:
+    # Since 4 m5 - 5 >= 4 m - 5 > 2 m for all m5 >= m >= 3, q5(m5) > q_m and G5(m5) = J(q5(m5)) > Ym is strictly increasing,
+    # so sf5(m5) = (5/4) Ym - (m5 - 5/4)(G5(m5) - Ym) is strictly decreasing and attains its global max at m5 = m!
+    prev_sf = None
+    sf5_at_m = None
     for m5 in range(m, 50):
         q5 = D(1) - D(2) / D(4 * m5 - 5)
+        assert q5 > qm
         t5, g5 = optimal_gain(am, bm, L5_exact, q5, enforce_t_ge_1=True)
-        assert t5 >= D(1) and t5 <= s_max + D("1e-45")
+        assert t5 >= D(1) and t5 <= s_max + D("1e-45") and g5 > Ym
         sf5 = D(m5) * Ym - (D(m5) - D("1.25")) * g5
-        if sf5 > max_sf5: max_sf5 = sf5
-    # Analytic check for all m5 >= m + 2: q5 = 1 - 2/(4 m5 - 5) >= 1 - 1/m = qm (since 4 m5 - 5 >= 2 m for m5 >= m+2, m >= 3),
-    # so G5(m5) >= Ym, hence sf5 = m5 Ym - (m5 - 5/4) G5(m5) <= (5/4) Ym < Rm!
-    assert D("1.25") * Ym < Rm
-    # Inactive p = 5 worst case: Delta_5 <= 1 (5 \nmid ABD), <= 5/4 (5 || B), <= 1/2 (5 | AD with v_5 >= 5)
-    assert max_sf5 < Rm
+        if m5 == m:
+            sf5_at_m = sf5
+        else:
+            assert sf5 < prev_sf
+        prev_sf = sf5
+    max_sf5 = sf5_at_m
+    assert max_sf5 < D("1.25") * Ym < Rm
+    # Inactive p = 5 worst case when kappa_5, lambda_5 >= 5 or 5 \nmid ABD: Delta_5 <= 1/2 (Theorem 5.1)
+    loss5_m = max(D("0.5") * Rm, max_sf5) * LN5
     C0_m = Rm * (LN5 + Bm + LN5 + D(4) * Thm + LN5 / D(4))
-    rhs_fc = C0_m + Rm * LN2 + Rm * LN5
+    rhs_fc = C0_m + Rm * LN2 + loss5_m
     log10_zr = (rhs_fc / Am + LN2) / LN10
+    # Stability threshold for Case 1: A > 10^4 guarantees S_act > 2 s_max (h_sp + (1/2) ln 2) + Rm
+    logA_stab = (D(2) * s_max * LN2 + Rm + D("1.25") * LN5) / (D(1) - D(2) * s_max / D(5))
+    assert logA_stab < D(4) * LN10
     p5_params[m] = (am, bm, Rm, Ym, Am, Thm_ex, Thm, C0_m, s_max, max_sf5, log10_zr)
-    print(f"  N=5 m={m}: [a,b]=[{am:.5f},{bm:.5f}], R={Rm:.6f}, Y={Ym:.6f}, A={Am:.6f}, A/R={Am/Rm:.6f}, Th={Thm}, C0={C0_m:.5f}, sf5={max_sf5:.4f}, FC < 10^{log10_zr:.2f}")
+    print(f"  N=5 m={m}: [a,b]=[{am:.5f},{bm:.5f}], R={Rm:.6f}, Y={Ym:.6f}, A={Am:.6f}, A/R={Am/Rm:.6f}, Th={Thm}, C0={C0_m:.5f}, sf5={max_sf5:.4f}, Case1 FC < 10^{log10_zr:.2f}")
 
-# Check exact Fermat-Catalan bounds:
-assert p5_params[3][10] < D(90)
-assert p5_params[4][10] < D(37)
-assert p5_params[5][10] < D(29)
-assert p5_params[6][10] < D(26)
+# Check exact Fermat-Catalan Case 1 (k = 10) bounds:
+assert p5_params[3][10] < D(74)
+assert p5_params[4][10] < D(30)
+assert p5_params[5][10] < D(24)
+assert p5_params[6][10] < D(22)
 
-# Check x^p - y^q = z^4 (minus sign, B' = y^q > (1/2) x^p branch, N = 5, m = 5):
-# Since z^4 < (1/2) x^p, A'/D' = x^p / z^4 > 2 => log(1 + (A'/D')^(-2/5)) < log(1 + 2^(-2/5)),
-# and defect on D' = z^4 is <= (1/20) log(z^4) < (1/20) log(x^p), so net rate is A55 - R55/20!
-_, _, R55, Y55, A55, _, _, C0_55, _, _, _ = p5_params[5]
+# Check Case 2 switched (k = 2 => U^5 + V^5 = z^r, r >= 5 => (A', D', B') = (z^r, V^5, U^5), m = 5, k = 10):
+_, _, R55, Y55, A55, _, _, C0_55, smax55, sf5_5, _ = p5_params[5]
 h_err_m4 = (D(1) + D(2) ** (D(-2) / D(5))).ln()
-rhs_fc5_m4 = C0_55 + Y55 * LN2 + R55 * h_err_m4 + R55 * LN5
+loss5_5 = max(D("0.5") * R55, sf5_5) * LN5
+rhs_fc5_sw = C0_55 + Y55 * LN2 + R55 * h_err_m4 + loss5_5
+log10_fc5_sw = rhs_fc5_sw / (A55 * LN10)
+logAp_stab = (smax55 * (h_err_m4 + LN2) + R55 + LN2 + D("1.25") * LN5) / (D(1) - D(2) * smax55 / D(5))
+assert logAp_stab < D(20000).ln()
+assert log10_fc5_sw < D(25) and log10_fc5_sw > D(24)
+print(f"  N=5 Case 2 switched (U^5 + V^5 = z^r, r>=5): z^r < 10^{log10_fc5_sw:.4f} < 10^25 (uniformly beats 10^26 for r>=6!)")
+
+# Check x^p - y^q = z^4 (minus sign, both branches):
+# Branch 1: z^4 >= (1/2) x^p => (x^p, y^q, z^4) at m = 4, A'/D' >= 2
+_, _, R54, Y54, A54, _, _, C0_54, smax54, sf5_4, _ = p5_params[4]
+loss5_4 = max(D("0.5") * R54, sf5_4) * LN5
+log10_fc5_m4_b1 = (C0_54 + Y54 * LN2 + R54 * h_err_m4 + loss5_4) / (A54 * LN10)
+assert log10_fc5_m4_b1 < D(31)
+# Branch 2: y^q > (1/2) x^p => (x^p, z^4, y^q) at m = 5, A'/D' > 2, lambda_5 >= 4 => Delta_5 <= 7/10
+loss5_m4_b2 = max(D("0.7") * R55, sf5_5) * LN5
+rhs_fc5_m4 = C0_55 + Y55 * LN2 + R55 * h_err_m4 + loss5_m4_b2
 log10_fc5_m4 = rhs_fc5_m4 / ((A55 - R55 / D(20)) * LN10)
-assert log10_fc5_m4 < D(108) and log10_fc5_m4 > D(107)
-print(f"  N=5 minus-sign x^p - y^q = z^4 (B'=y^q branch): x^p < 10^{log10_fc5_m4:.2f} < 10^108!")
+assert log10_fc5_m4 < D(96) and log10_fc5_m4 > D(95)
+print(f"  N=5 minus-sign x^p - y^q = z^4: b1 (z^4>=x^p/2) < 10^{log10_fc5_m4_b1:.2f} < 10^31; b2 (y^q>x^p/2) < 10^{log10_fc5_m4:.2f} < 10^96!")
 
 # Check Generalized Pillai |a x^4 - b y^m| = c (m >= 4) at N = 5, m = 4:
-_, _, R54, Y54, A54, _, _, C0_54, smax54, _, _ = p5_params[4]
 net_pillai4 = A54 / R54 - D(1) / D(20)
 assert net_pillai4 > D("0.00314")
 # Check k = 2 absorption at M = (A/c)^(1/5) >= 10^4 (A >= 10^20 c):
@@ -586,13 +677,14 @@ k2_rate_p4 = D(4) * smax54 / (M_p4 + D(1) / M_p4)
 assert k2_rate_p4 < D("0.000414") and (net_pillai4 * R54 - k2_rate_p4) > D("0.00448")
 print(f"  Pillai |a x^4 - b y^m| = c (m>=4): net rate = +{net_pillai4:.6f} * R54 = +{net_pillai4*R54:.6f}, k=2 rate at M>=10^4 = {k2_rate_p4:.6f}")
 
-# Check Wagstaff W_p = (2^p + 1)/3 3-full cutoff at N = 5, m = 3:
+# Check Wagstaff W_p = (2^p + 1)/3 3-full cutoff at N = 5, m = 3 (5 \nmid 2^p(2^p+1) => Delta_5 <= 1/2):
 _, _, R53, Y53, A53, _, _, C0_53, smax53, _, _ = p5_params[3]
-rhs_wag = C0_53 + Y53 * LN3 + R53 * LN5 + D("0.001")
+rhs_wag = C0_53 + Y53 * LN3 + D("0.5") * R53 * LN5 + D("0.001")
 p_wag = rhs_wag / (A53 * LN2)
-assert R53 * (D(1) + D(2) ** (D(-560) / D(5))).ln() < D("1e-30") < D("0.001")
-assert int(p_wag) == 281
-print(f"  Wagstaff 3-full cutoff: p <= {p_wag:.4f} (p <= 281)")
+assert R53 * (D(1) + D(2) ** (D(-440) / D(5))).ln() < D("1e-25") < D("0.001")
+assert D(220) * LN2 - LN3 > D(2) * smax53 * (D(220) * LN2 / D(5) + LN2 / D(2) + D("0.001")) + R53
+assert int(p_wag) == 226
+print(f"  Wagstaff 3-full cutoff: p <= {p_wag:.4f} (p <= 226; certified up to p <= 283)")
 
 # Check 3-full S-unit sums k = 2 cutoff (U/V >= 300 in N = 5 vs handoff to N = 3 for 1 <= U/V < 300):
 M_su = D(300)
@@ -623,6 +715,9 @@ for m in [5, 6, 7, 10]:
     assert abs(t_qm - D(1)) < D("1e-45") and abs(g_qm - Ym) < D("1e-45")
     s_max = t_1
     assert D(2) * s_max / D(3) < D("0.69")  # strict stability margin!
+    assert am <= qm and (D(2) - qm) <= bm  # [q_m, 2-q_m] subset [a_m, b_m]
+    logA_stab3 = (D(2) * s_max * LN2 + D(2) * Rm + D("1.5") * LN3) / (D(1) - D(2) * s_max / D(3))
+    assert logA_stab3 < D(7) * LN10  # A > 10^7 guarantees stability in Corollary 6.2
     # Check p = 3 active shortfall for ALL m3 >= m WITH t >= 1 enforced!
     max_sf3 = D(-999)
     for m3 in range(m, 60):
